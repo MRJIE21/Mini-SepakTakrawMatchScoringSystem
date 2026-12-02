@@ -7,7 +7,7 @@
 import { api, captureRequestContext, readRequestOptions } from '../api.js';
 import { registerView, state, loadStructure, reloadShell, go, replaceViewParams } from '../main.js';
 import {
-  h, field, textInput, selectInput, dateInput, toast, confirmAsync,
+  h, field, textInput, numberInput, selectInput, dateInput, toast, confirmAsync,
   clear, setFieldError, setPageLeaveGuard, formDialog,
 } from '../ui.js';
 import { PROJECT_PRESETS, existingProject, nameAfterChoice, participantLabel, setupSummary, venueOrder } from '../setupModel.js';
@@ -287,12 +287,75 @@ function renderRulesSection(initialStructure, readStructure, { context, isCurren
   const card = h('article.rules-project-card', { dataset: { eventId: structure.event.id } },
     h('header.rules-project-heading', title), legacy, host);
   body.append(card);
+  body.append(h('p.small.muted', '如需按阶段采用不同分制（例如毽球小组赛与淘汰赛前期 15 分、决赛阶段 11 分），请在项目“比赛赛程”页对相应阶段使用“设置规则”。已开始或已有成绩的场次始终按记录时的规则执行。'));
   panel.append(body);
   const mutate = async action => {
     if (blocked()) { toast('请先完成保存或核对保存结果', 'error'); return; }
     pending += 1;
     try { return await action(); } finally { pending -= 1; }
   };
+  const multiplier = multiplierCard();
+  body.append(multiplier.root);
+  function multiplierCard() {
+    let baseline = Number(structure.event.team_points_multiplier ?? 2);
+    const summary = h('p.small.muted');
+    const input = tracked(numberInput(baseline, { min: 1, max: 10, step: 1, 'aria-label': '三人赛团体总分倍率' }));
+    const save = h('button.btn.btn-primary', { onclick: saveValue }, '保存倍率');
+    const feedback = h('p.small.muted', { role: 'status' });
+    const editorRow = h('div.row.tight', field('倍率（1—10 的整数）', input), save);
+    const root = h('article.rules-project-card',
+      h('header.rules-project-heading', h('h4.rules-project-title', '团体总分倍率（三人赛）')),
+      summary, editorRow, feedback,
+      h('p.small.muted', '单项前八名按 9、7、6、5、4、3、2、1 计分，三人赛项目按此倍率计入学校团体总分。'
+        + '保存后立即重算全部已确认名次的积分；原团体总分并列的现场确认结果将被清除，需重新录入。'));
+    function draw() {
+      summary.textContent = `当前倍率：${baseline}${baseline === 2 ? '（双倍）' : ''}`;
+      editorRow.hidden = !canWrite();
+    }
+    async function saveValue() {
+      if (!isCurrent() || blocked()) return;
+      const value = Number(input.value);
+      if (!Number.isInteger(value) || value < 1 || value > 10) {
+        feedback.textContent = '倍率必须是 1—10 的整数'; return;
+      }
+      if (value === baseline) { feedback.textContent = '倍率未变化'; return; }
+      const ok = await confirmAsync('确认修改团体总分倍率',
+        `三人赛团体总分倍率将由 ${baseline} 改为 ${value}。\n全部已确认名次的积分立即重算；原团体总分并列的现场确认结果将被清除，需重新录入。`,
+        '确认保存', { initialFocus: 'cancel' });
+      if (!ok || !isCurrent()) return;
+      await mutate(async () => {
+        save.disabled = true; input.disabled = true;
+        try {
+          const result = await api.put(`/api/events/${structure.event.id}/team-points-multiplier`,
+            { multiplier: value, expected_multiplier: baseline }, { context });
+          if (!isCurrent()) return;
+          baseline = result.multiplier;
+          resetInput(input, baseline);
+          feedback.textContent = result.message || '倍率已保存';
+          draw();
+          toast('团体总分倍率已保存', 'ok');
+          try { const next = await readStructure(); if (isCurrent()) structure = next; }
+          catch { /*保存结果已由响应确认；结构刷新失败不影响本次结果*/ }
+        } catch (e) {
+          if (!isCurrent()) return;
+          if (e.code === 'multiplier_conflict' && Number.isInteger(e.detail?.multiplier)) {
+            baseline = e.detail.multiplier;
+            feedback.textContent = '后台倍率已变化；本次输入保留，请核对后再次保存。';
+            draw();
+          } else feedback.textContent = e.message || '保存失败，请重试';
+        } finally {
+          if (isCurrent()) { save.disabled = false; input.disabled = false; }
+        }
+      });
+    }
+    draw();
+    return { root, update(next) {
+      const value = Number(next.event?.team_points_multiplier ?? 2);
+      if (Number.isInteger(value) && value >= 1 && value <= 10) baseline = value;
+      if (document.activeElement !== input) resetInput(input, baseline);
+      draw();
+    } };
+  }
   function setStatus(text) { if (statusNode) statusNode.textContent = text; }
   function drawNote(current) {
     setStatus(current.rules_state === 'legacy_mixed' ? '原有规则待统一' : `${current.team_projects} 个三人赛项目 · 已统一`);
@@ -331,6 +394,7 @@ function renderRulesSection(initialStructure, readStructure, { context, isCurren
   }
   function apply(next) {
     structure = next;
+    multiplier.update(next);
     let current;
     try { current = validateEventRules(structure.team_rules, structure.event.id); }
     catch (error) { showError(error.message); return; }

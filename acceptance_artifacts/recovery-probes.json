@@ -1,0 +1,52 @@
+{
+  "downstream_correction": {
+    "event_id": 11,
+    "corrected_semi_id": 3,
+    "new_semi_winner": "away",
+    "affected_match_ids": [
+      5,
+      6
+    ],
+    "final_id": 5,
+    "final_status": "finished",
+    "final_home_before": 2,
+    "final_home_after": 2,
+    "final_result_version": 1,
+    "delete_final_status": 409,
+    "delete_final_code": "has_result",
+    "unconfirm_stage_status": 409,
+    "unconfirm_stage_code": "stage_started",
+    "placement_statuses": {
+      "null": "pending"
+    },
+    "finding": "更正只提示受影响场次；已完成决赛保留旧对阵和旧结果，删除及阶段撤回均被拒，未见安全重开闭环"
+  },
+  "placement_delete": {
+    "event_id": 12,
+    "deleted_placement_id": 4,
+    "http_status": 200,
+    "remaining_placements": 3,
+    "remaining_school_points": 3,
+    "foreign_key_error": false,
+    "finding": "删除成功，关联积分按 ON DELETE CASCADE 清理；未复现外键缺陷"
+  },
+  "repeat_auto_placements": {
+    "event_id": 13,
+    "saved": 4,
+    "versions_before": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "versions_after": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "audit_count_before": 1,
+    "audit_count_after": 2,
+    "finding": "相同名次重复推导仍增加全部名次版本和审计，未见 request_uid/no-op 幂等保护"
+  }
+}

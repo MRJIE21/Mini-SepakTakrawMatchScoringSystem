@@ -11,7 +11,7 @@ _writes = threading.RLock()
 
 def write_guard(ctx):
     # Serialize setup changes with lock/unlock before either database transaction starts.
-    relevant = re.fullmatch(r'/api/events/\d+(?:/(?:bootstrap|groups|venues|team-rules|settings-lock))?', ctx.path) \
+    relevant = re.fullmatch(r'/api/events/\d+(?:/(?:bootstrap|groups|venues|team-rules|team-points-multiplier|settings-lock))?', ctx.path) \
         or re.fullmatch(r'/api/(?:groups|categories|venues)/\d+(?:/(?:categories|team-rules))?', ctx.path)
     return _writes if ctx.method != 'GET' and relevant else nullcontext()
 
@@ -24,7 +24,7 @@ def read(event_id):
 def guard(ctx):
     if ctx.method == 'GET':
         return
-    event = re.fullmatch(r'/api/events/(\d+)(?:/(bootstrap|groups|venues|team-rules))?', ctx.path)
+    event = re.fullmatch(r'/api/events/(\d+)(?:/(bootstrap|groups|venues|team-rules|team-points-multiplier))?', ctx.path)
     if event:
         eid = int(event[1])
     else:

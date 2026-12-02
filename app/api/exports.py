@@ -13,8 +13,8 @@ from ..domain import advancement
 from ..errors import bad_request
 from ..http_server import Response, route
 from .common import (GENDER_NAMES, MATCH_STATUS_NAMES, RESULT_STATUS_NAMES,
-                     category_context, get_or_404, match_full_context,
-                     participation_display_map)
+                     category_context, get_or_404, match_full_context, multiplier_label,
+                     participation_display_map, team_points_multiplier)
 from .xlsx import workbook_bytes
 
 # 以这些字符开头的单元格在 Excel/WPS 中会被当作公式执行，导出前加单引号转义
@@ -584,7 +584,16 @@ def export_category_notice(ctx):
         from .. import team_rules_store
         current_rules = team_rules_store.project(ctx.conn, category_id)
         rules_label = '赛事统一规则' if current_rules['rules_scope'] == 'event' else '尚未统一，此项目原规则'
-        note = f"{rules_label}：{current_rules['rules_summary']}；历史场次按各场记录规则。集体项目积分双倍计入。待确认 {pending} 所学校。"
+        has_stage_rules = False
+        for stage in db.q(ctx.conn, 'SELECT s.* FROM stages s JOIN plans p ON p.id=s.plan_id WHERE p.category_id=?',
+                          (category_id,)):
+            config = team_rules_store.stage_config(stage)
+            if config and (config['override'] is not None or config['finals'] is not None):
+                has_stage_rules = True
+                break
+        stage_note = '；部分阶段另有阶段规则' if has_stage_rules else ''
+        points_note = multiplier_label(team_points_multiplier(ctx.conn, cat['event_id']))
+        note = f"{rules_label}：{current_rules['rules_summary']}{stage_note}；历史场次按各场记录规则。集体项目积分按{points_note}计入。待确认 {pending} 所学校。"
     # 倒序只作用于已确认名次块；待确认名次固定追加在最后并单独分组，避免倒序把待确认排到最前。
     rows, separator = _confirmed_then_pending(paired, order)
     if separator and cat["kind"] == "individual":
@@ -618,11 +627,12 @@ def export_school_notice(ctx):
                   for r in data["rows"]]
     rows, separator = _confirmed_then_pending(ranked, order)
     pending = sum(len(r["pending"]) for r in data["rows"])
+    points_note = multiplier_label(team_points_multiplier(ctx.conn, event["id"]))
     if started:
-        note = f"单项前八名积分 9、7、6、5、4、3、2、1，三人赛双倍。尚有 {pending} 项名次未确认，未计入总分。"
+        note = f"单项前八名积分 9、7、6、5、4、3、2、1，三人赛按{points_note}计入。尚有 {pending} 项名次未确认，未计入总分。"
         note += f" 有 {len(data['unresolved'])} 组学校总分并列待确认。"
     else:
-        note = "本组别尚未开赛/无成绩，名次不计入。单项前八名积分 9、7、6、5、4、3、2、1，三人赛双倍。"
+        note = f"本组别尚未开赛/无成绩，名次不计入。单项前八名积分 9、7、6、5、4、3、2、1，三人赛按{points_note}计入。"
     note += "请经核对、签字后公示；成绩更正后请重新打印。"
     return _print_response(ctx, "学校团体总分表", event["name"], data["group"]["name"],
                            headers, rows, note, separator)

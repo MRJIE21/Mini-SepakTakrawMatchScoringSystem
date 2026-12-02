@@ -132,13 +132,23 @@ def match_rules(conn, match):
     row = dict(match)
     snapshot = row.get('rules_snapshot_json')
     if snapshot is None:
+        # 阶段规则优先于赛事规则：决赛场次规则 > 本阶段覆盖 > 赛事统一规则。
+        stage = db.q1(conn, 'SELECT * FROM stages WHERE id=?', (row['stage_id'],)) if row.get('stage_id') else None
+        config = stage_config(stage)
+        if config:
+            if config['finals'] and finals_hit(row, config['finals']['scope']):
+                return {**_value(config['finals']['rules'], config['revision']),
+                        'rules_state': 'inherited', 'rules_scope': 'stage_finals'}
+            if config['override'] is not None:
+                return {**_value(config['override'], config['revision']),
+                        'rules_state': 'inherited', 'rules_scope': 'stage'}
         return {**project(conn, row['category_id']), 'rules_state': 'inherited'}
     value = decode(snapshot)
     digest = rules.fingerprint(value)
     if row.get('rules_hash') != digest or type(row.get('rules_revision')) is not int or row['rules_revision'] < 1:
         raise conflict('该场规则快照校验失败，请联系管理员核对', code='invalid_saved_rules')
     return {'rules': value, 'rules_revision': row['rules_revision'], 'rules_hash': digest,
-            'rules_state': 'frozen', 'rules_summary': rules.summary(value)}
+            'rules_state': 'frozen', 'rules_scope': 'match', 'rules_summary': rules.summary(value)}
 
 
 def freeze(conn, match):
@@ -160,6 +170,147 @@ def check_payload(payload, value):
     if given != value['rules_hash']:
         raise conflict('记录采用的比赛规则与本场不一致，请刷新核对；已保存输入保留',
                        code='rule_conflict', detail={'rules_hash': value['rules_hash'], 'rules': value['rules']})
+
+
+# ------------------------------------------------------------------ 阶段规则
+# 毽球等规程允许不同阶段使用不同分制（如小组赛/淘汰赛前期 15 分，决赛阶段 11 分）。
+# 阶段规则与 schedule_meta 并列存放在 stages.params_json，只影响未冻结场次；
+# 领取/提交时的冻结快照机制不变，历史场次永远按记录时的规则解释。
+FINALS_SCOPES = ('final', 'bronze', 'semifinal', 'consolation')
+STAGE_RULES_KEY = 'team_rules'
+
+
+def _stage_params(stage):
+    try:
+        return json.loads(stage['params_json'] or '{}')
+    except (TypeError, ValueError) as exc:
+        raise conflict('阶段参数异常，请联系管理员核对', code='invalid_saved_rules') from exc
+
+
+def _normalize_scope(scope):
+    if (not isinstance(scope, list) or not scope or len(set(scope)) != len(scope)
+            or any(item not in FINALS_SCOPES for item in scope)):
+        raise ValueError('决赛适用范围须为冠亚军决赛、三四名决赛、半决赛、5—8 名决赛中的至少一项')
+    return [item for item in FINALS_SCOPES if item in scope]
+
+
+def normalize_stage_rules(override, finals):
+    """Validate a stage-rules payload; raise ValueError on bad input."""
+    override_value = rules.normalize(override) if override is not None else None
+    finals_value = None
+    if finals is not None:
+        if not isinstance(finals, dict) or set(finals) != {'rules', 'scope'}:
+            raise ValueError('决赛场次规则格式不正确')
+        finals_value = {'rules': rules.normalize(finals['rules']), 'scope': _normalize_scope(finals['scope'])}
+    return override_value, finals_value
+
+
+def stage_config(stage):
+    """Optional stage-owned rules stored beside schedule_meta; None when unset."""
+    if stage is None:
+        return None
+    raw = _stage_params(stage).get(STAGE_RULES_KEY)
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) - {'revision', 'override', 'finals'}:
+        raise conflict('阶段规则格式异常，请联系管理员核对', code='invalid_saved_rules')
+    try:
+        override, finals = normalize_stage_rules(raw.get('override'), raw.get('finals'))
+    except ValueError as exc:
+        raise conflict(f'已保存阶段规则异常：{exc}；请联系管理员核对', code='invalid_saved_rules') from exc
+    return {'revision': _revision(raw.get('revision', 1)), 'override': override, 'finals': finals}
+
+
+def finals_hit(match, scope):
+    """标准淘汰赛/名次赛生成的决赛角色；手工场次不自动命中，可用阶段覆盖。"""
+    row = dict(match)  # 兼容 sqlite3.Row 与 dict
+    role = row.get('schedule_role') or ''
+    rank = row.get('winner_rank')
+    label = row.get('round_label') or ''
+    return (('final' in scope and (role == 'final' or (role == 'placement' and rank == 1)))
+            or ('bronze' in scope and (role == 'bronze' or (role == 'placement' and rank == 3)))
+            or ('semifinal' in scope and label == '半决赛')
+            or ('consolation' in scope and role == 'placement' and rank in (5, 7)))
+
+
+def _stage_context(conn, stage_id):
+    stage = db.q1(conn, 'SELECT * FROM stages WHERE id=?', (stage_id,))
+    if stage is None:
+        raise not_found('赛程阶段不存在')
+    plan = db.q1(conn, 'SELECT * FROM plans WHERE id=?', (stage['plan_id'],))
+    if plan is None:
+        raise not_found('赛程不存在')
+    cat = db.q1(conn, 'SELECT * FROM categories WHERE id=?', (plan['category_id'],))
+    if cat is None:
+        raise not_found('项目不存在')
+    if cat['kind'] != 'team':
+        raise bad_request('个人赛不使用三人赛规则')
+    group = db.q1(conn, 'SELECT * FROM groups WHERE id=?', (cat['group_id'],))
+    return stage, plan, cat, group
+
+
+def _stage_match_rows(conn, stage_id):
+    return db.q(conn, '''SELECT m.*,
+        EXISTS(SELECT 1 FROM settings s WHERE s.k='recording:match:' || m.id) AS claimed,
+        EXISTS(SELECT 1 FROM match_sets s WHERE s.match_id=m.id) AS has_sets,
+        EXISTS(SELECT 1 FROM score_events s WHERE s.match_id=m.id) AS has_events,
+        EXISTS(SELECT 1 FROM submissions s WHERE s.match_id=m.id) AS has_submissions
+        FROM matches m WHERE m.stage_id=? AND m.status<>'void' ORDER BY m.seq,m.id''', (stage_id,))
+
+
+def stage_impact(conn, stage_id):
+    stage, plan, cat, group = _stage_context(conn, stage_id)
+    config = stage_config(stage) or {'revision': 1, 'override': None, 'finals': None}
+    baseline = event(conn, group['event_id'])
+    purpose = (_stage_params(stage).get('schedule_meta') or {}).get('definition', {}).get('purpose')
+    rows = _stage_match_rows(conn, stage_id)
+    started = [r for r in rows if _started(r)]
+    future = [r for r in rows if not _started(r)]
+    finals = config['finals']
+    finals_rows = [r for r in future if finals and finals_hit(r, finals['scope'])]
+    return {'stage_id': stage['id'], 'stage_name': stage['name'], 'stage_kind': stage['kind'],
+            'category_id': cat['id'], 'event_id': group['event_id'], 'purpose': purpose,
+            'revision': config['revision'], 'override': config['override'], 'finals': finals,
+            'override_summary': rules.summary(config['override']) if config['override'] else None,
+            'finals_summary': rules.summary(finals['rules']) if finals else None,
+            'event_rules': baseline['rules'], 'event_rules_summary': baseline['rules_summary'],
+            'total_matches': len(rows), 'frozen_matches': len(started), 'future_matches': len(future),
+            'finals_match_count': len(finals_rows),
+            'finals_matches': [{'match_id': r['id'], 'round_label': r['round_label']} for r in finals_rows[:20]]}
+
+
+def _same_rules(a, b):
+    if a is None or b is None:
+        return a is None and b is None
+    return rules.canonical(a) == rules.canonical(b)
+
+
+def save_stage(conn, stage_id, body):
+    if not conn.in_transaction:
+        raise RuntimeError('Stage rules require a write transaction')
+    before = stage_impact(conn, stage_id)
+    if type(body.get('base_revision')) is not int or body['base_revision'] != before['revision']:
+        raise conflict('阶段规则已被修改，请刷新后重新核对', code='stale_revision',
+                       detail={'revision': before['revision']})
+    try:
+        override, finals = normalize_stage_rules(body.get('override'), body.get('finals'))
+    except ValueError as exc:
+        raise bad_request(str(exc), code='invalid_rules') from exc
+    current = stage_config(db.q1(conn, 'SELECT * FROM stages WHERE id=?', (stage_id,)))
+    current = current or {'revision': 1, 'override': None, 'finals': None}
+    same_finals = ((current['finals'] is None and finals is None) or
+                   (bool(current['finals']) and bool(finals) and current['finals']['scope'] == finals['scope']
+                    and _same_rules(current['finals']['rules'], finals['rules'])))
+    if _same_rules(current['override'], override) and same_finals:
+        return before, False
+    # 与 save_event 相同：先在旧解析下冻结已开始场次，再改阶段规则。
+    for row in _stage_match_rows(conn, stage_id):
+        if _started(row):
+            freeze(conn, row)
+    params = _stage_params(db.q1(conn, 'SELECT * FROM stages WHERE id=?', (stage_id,)))
+    params[STAGE_RULES_KEY] = {'revision': before['revision'] + 1, 'override': override, 'finals': finals}
+    db.update(conn, 'stages', stage_id, {'params_json': json.dumps(params, ensure_ascii=False)})
+    return before, True
 
 
 def _match_rows(conn, event_id):

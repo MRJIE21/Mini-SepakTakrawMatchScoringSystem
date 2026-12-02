@@ -1,7 +1,7 @@
 """学校团体总分（设计大纲 7.2、15.2）。
 
 口径：
-  - 单项前八名积分 9、7、6、5、4、3、2、1；集体项目（三人赛）按双倍计入。
+  - 单项前八名积分 9、7、6、5、4、3、2、1；集体项目（三人赛）按赛事设置的倍率计入（默认双倍）。
   - 每个大组别独立汇总本组学校所有项目积分。
   - 集体项目名次积分按代表队计一次，不按队员人数重复累计。
   - 个人项目名次积分归属该选手所在学校。
@@ -19,10 +19,14 @@ def base_points_for_rank(rank: int | None) -> int:
     return config.PLACEMENT_POINTS[rank - 1]
 
 
-def placement_points(rank: int | None, category_kind: str) -> tuple[int, int, int]:
-    """返回 (基础分, 倍数, 实得积分)。"""
+def placement_points(rank: int | None, category_kind: str,
+                     team_multiplier: int | None = None) -> tuple[int, int, int]:
+    """返回 (基础分, 倍数, 实得积分)。三人赛倍率由赛事设置传入，缺省用兼容默认值。"""
     base = base_points_for_rank(rank)
-    multiplier = config.TEAM_CATEGORY_MULTIPLIER if category_kind == "team" else 1
+    if category_kind == "team":
+        multiplier = config.TEAM_CATEGORY_MULTIPLIER if team_multiplier is None else team_multiplier
+    else:
+        multiplier = 1
     return base, multiplier, base * multiplier
 
 

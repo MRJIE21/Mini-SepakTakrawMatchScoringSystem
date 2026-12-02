@@ -231,9 +231,9 @@ async function drawPool(box, pool, redraw, client = scopedClient()) {
   const incomplete = (data.incomplete_matches || []).length;
   if (incomplete) blockers.push(`${incomplete} 场未完成`);
 
-  const doConfirm = async (extra = {}) => {
+  const doConfirm = async () => {
     try {
-      const res = await client.post(`/api/pools/${pool.id}/confirm`, { ...extra,
+      const res = await client.post(`/api/pools/${pool.id}/confirm`, {
         base_results: data.base_results, base_confirmation: data.base_confirmation });
       toast(res.message, 'ok');
       if (res.affected.length) {
@@ -244,44 +244,19 @@ async function drawPool(box, pool, redraw, client = scopedClient()) {
       }
       await redraw();
     } catch (e) {
-      if (e.code === 'matches_incomplete') { askForceConfirm(e.detail || {}); return; }
+      if (e.code === 'matches_incomplete') {
+        toast('该小组还有未完成的场次，请先完成全部场次后再确认名次', 'error');
+        return;
+      }
       toast(e.code === 'tie_pending' ? '存在并列名次未抽签，请先录入抽签结果' : e.message, 'error');
     }
   };
-
-  function askForceConfirm(detail) {
-  const reason = textInput('', { placeholder: '请输入确认原因' });
-    reason.dataset.field = 'reason';
-    formDialog({
-      title: '该小组还有未完成的场次',
-      width: 'min(520px, 94vw)',
-      sections: [{
-        body: h('div',
-          h('div.warn-box', `未完成场次：${(detail.matches || [])
-            .map((m) => `#${m.match_id} ${m.round_label}`).join('、') || '（未列出）'}`),
-          h('p.small.mt', '强制确认会按当前已完成的成绩锁定晋级签位，之后补打的场次不会自动改写签位。'
-            + '原因将记入操作日志。'),
-          field('强制确认原因', reason, { required: true, name: 'reason' })),
-      }],
-      actions: [{
-        label: '强制确认名次', primary: true, busyLabel: '确认中…',
-        run: async ({ close }) => {
-          if (!reason.value.trim()) {
-            throw Object.assign(new Error('请填写强制确认的原因'),
-              { detail: { fields: { reason: '请填写强制确认的原因' } } });
-          }
-          close();
-          await doConfirm({ force: true, reason: reason.value.trim() });
-        },
-      }],
-    });
-  }
 
   box.append(h('div.row.mt',
     h('button.btn.btn-primary', {
       onclick: () => confirmDialog('确认小组名次',
         '确认后写入名次快照，用于解析后续对阵（小组第 N 名）与项目名次。并列未抽签的名次不能确认。',
-        () => doConfirm({}), '确认名次'),
+        () => doConfirm(), '确认名次'),
     }, pool.status === 'confirmed' ? '重新确认名次' : '确认小组名次'),
     canWrite() ? exportOrderControl((value) => { poolOrder = value; }) : null,
     canWrite() ? h('button.btn', {

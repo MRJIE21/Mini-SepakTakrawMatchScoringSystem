@@ -38,7 +38,7 @@ EVENT_DB_NAME = re.compile(r"event_(\d+)\.db")
 KEY_TABLES = (
     "users", "tokens", "events", "groups", "categories", "schools", "athletes",
     "teams", "participations", "matches", "placements", "school_points",
-    "individual_results", "submissions", "audit_logs", "request_log",
+    "individual_results", "submissions", "match_result_history", "audit_logs", "request_log",
     "display_screens", "display_pair_codes", "display_live",
 )
 

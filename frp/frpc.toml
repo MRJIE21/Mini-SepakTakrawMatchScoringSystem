@@ -1,0 +1,14 @@
+serverAddr = "60.205.151.224"
+serverPort = 7000
+transport.tls.enable = true
+
+auth.method = "token"
+auth.tokenSource.type = "file"
+auth.tokenSource.file.path = "./frpc.token"
+
+[[proxies]]
+name = "sepak-takraw-mini"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = {{ if .Envs.STSS_FRP_LOCAL_PORT }}{{ .Envs.STSS_FRP_LOCAL_PORT }}{{ else }}8003{{ end }}
+remotePort = 18003

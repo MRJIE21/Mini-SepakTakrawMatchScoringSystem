@@ -471,9 +471,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
     """
     migrations = {
         "users": ["snapshot_revision INTEGER NOT NULL DEFAULT 1"],
-        "events": ["uuid TEXT NOT NULL DEFAULT ''"],
+        "events": ["uuid TEXT NOT NULL DEFAULT ''", "team_points_multiplier INTEGER NOT NULL DEFAULT 2"],
         "submissions": ["home_participation INTEGER", "away_participation INTEGER"],
         "schools": ["rev INTEGER NOT NULL DEFAULT 1"],
+        "match_result_history": ["rules_snapshot_json TEXT"],
         "athletes": ["rev INTEGER NOT NULL DEFAULT 1"],
         "teams": ["rev INTEGER NOT NULL DEFAULT 1"],
         "participations": ["rev INTEGER NOT NULL DEFAULT 1"],

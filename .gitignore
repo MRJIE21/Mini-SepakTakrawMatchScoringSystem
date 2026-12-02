@@ -13,3 +13,7 @@ data/*
 
 # Local development experience fixtures and their test credentials
 test_environment/
+
+# Local FRP executable and authentication token
+/frp/frpc.exe
+/frp/frpc.token

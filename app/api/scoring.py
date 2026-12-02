@@ -12,8 +12,8 @@ from .. import db, security, access, idempotency, team_rules_store
 from ..domain import advancement, individual_results, validation
 from ..errors import ApiError, bad_request, conflict, forbidden, not_found
 from ..http_server import route
-from ..result_safety import (atomic_result, can_read_receipt, receipt, require_result_role,
-                             require_version, result_scope, submission_receipt)
+from ..result_safety import (atomic_result, can_read_receipt, receipt, refresh_receipt,
+                             require_result_role, require_version, result_scope, submission_receipt)
 from .common import (MATCH_STATUS_NAMES, category_context, get_or_404,
                      match_full_context, match_plan_effective, side_players, serialize_match)
 
@@ -110,9 +110,16 @@ def submit_match(ctx):
     if previous:
         if (previous["payload_hash"] == digest and previous["user_id"] == ctx.user["id"]
                 and previous["kind"] == "match" and previous["match_id"] == match_id):
+            saved_receipt = submission_receipt(ctx.conn, previous)
+            if saved_receipt["status"] != "confirmed":
+                raise conflict("该提交对应的成绩已被后续改判作废，请按当前对阵和版本重新记录",
+                               code="result_superseded",
+                               detail={"receipt": saved_receipt,
+                                        "server_result_version": match["result_version"],
+                                        "current": _current_result(ctx.conn, match_id)})
             return {"duplicate": True, "submission_id": previous["id"],
-                    "status": previous["status"], "message": "该提交已接收，未重复保存",
-                    "receipt": submission_receipt(ctx.conn, previous)}
+                    "status": saved_receipt["status"], "message": "该提交已接收，未重复保存",
+                    "receipt": saved_receipt}
         raise conflict("相同提交标识的内容与已保存记录不一致，请检查设备数据", code="uid_conflict")
 
     if match["status"] == "pending":
@@ -180,10 +187,15 @@ def submit_match(ctx):
         # 下游场次才会立刻回到“等待前序结果”，不会按旧名次继续开赛
         stale = _stale_pools(ctx.conn, match["plan_id"]) if match["plan_id"] else []
         if match["plan_id"]:
-            adv = advancement.refresh_plan(ctx.conn, match["plan_id"])
+            adv = advancement.refresh_plan(
+                ctx.conn, match["plan_id"],
+                invalidation_reason=f"前序场次 M{match_id:03d} 新提交成绩导致原对阵失效",
+                invalidated_by=ctx.user["id"], source_match_id=match_id)
         if plan and plan["status"] == "locked":
             db.update(ctx.conn, "plans", plan["id"], {"status": "running"})
-        revalidated = _revalidate_placements(ctx.conn, match["category_id"])
+        revalidated = _revalidate_placements(
+            ctx.conn, match["category_id"],
+            any(item.get("invalidated") for item in adv["affected"]))
         _log_audit(ctx.conn, ctx.user, "submit_match", match_id,
                    {"result_status": result_status, "sets": sets, "submission_uid": uid})
     return {"submission_id": submission_id, "duplicate": False,
@@ -214,10 +226,11 @@ def _write_match_result(conn, match, sets: list[dict], events: list, result_stat
                 "side": e.get("side") or "", "home_after": e.get("home_after"),
                 "away_after": e.get("away_after"), "ref_seq": e.get("ref_seq"),
                 "created_at": e.get("created_at") or db.now(conn)})
+    note = "" if str(match["note"] or "").startswith("前序改判导致原对阵失效") else match["note"]
     db.update(conn, "matches", match_id, {
         "status": "finished", "result_status": result_status,
         "result_version": match["result_version"] + 1,
-        "updated_at": db.now(conn)})
+        "note": note, "updated_at": db.now(conn)})
 
 
 def _current_result(conn, match_id: int) -> dict:
@@ -359,10 +372,15 @@ def _stale_pools(conn, plan_id: int) -> list[dict]:
     return out
 
 
-def _revalidate_placements(conn, category_id: int) -> dict:
-    """成绩变化后重新核对由结果推导出的项目名次与学校积分（设计大纲 12.3）。"""
-    from .standings import revalidate_derived_placements
-    return revalidate_derived_placements(conn, category_id)
+def _revalidate_placements(conn, category_id: int, downstream_invalidated: bool = False) -> dict:
+    """重算推导名次；下游作废时，旧人工名次也退出正式口径。"""
+    from .standings import mark_manual_placements_for_review, revalidate_derived_placements
+    manual_review = []
+    if downstream_invalidated:
+        manual_review = mark_manual_placements_for_review(
+            conn, category_id, "前序改判导致相关场次旧结果作废，人工名次需重新核对")
+    result = revalidate_derived_placements(conn, category_id)
+    return {**result, "manual_review": manual_review}
 
 
 def _log_audit(conn, user, action: str, match_id: int, detail: dict) -> None:
@@ -647,7 +665,7 @@ def result_receipt(ctx):
     if request and can_read_receipt(ctx, request["user_id"]):
         saved = _loads(request["result_json"])
         if saved.get("receipt"):
-            return {"found": True, "receipt": saved["receipt"]}
+            return {"found": True, "receipt": refresh_receipt(ctx.conn, saved["receipt"])}
     return {"found": False}
 
 
@@ -658,6 +676,28 @@ def match_submissions(ctx):
                      LEFT JOIN users u ON u.id = s.user_id
                     WHERE s.match_id = ? ORDER BY s.id DESC""", (int(ctx.params["match_id"]),))
     return {"submissions": db.rows_to_dicts(rows)}
+
+
+@route("GET", r"/api/matches/(?P<match_id>\d+)/result-history", roles=ORG)
+def match_result_history(ctx):
+    """读取改判作废历史；旧过程只读，不参与当前名次和积分。"""
+    match_id = int(ctx.params["match_id"])
+    get_or_404(ctx.conn, "matches", match_id, "场次")
+    rows = db.q(ctx.conn, """SELECT * FROM match_result_history
+        WHERE match_id=? ORDER BY id DESC""", (match_id,))
+    history = []
+    for row in rows:
+        item = dict(row)
+        for field in ("sets_json", "events_json", "submissions_json", "claim_json", "rules_snapshot_json"):
+            target = field.removesuffix("_json") if field != "sets_json" else "sets"
+            if field == "events_json":
+                target = "events"
+            try:
+                item[target] = json.loads(item.pop(field) or "null")
+            except json.JSONDecodeError:
+                item[target] = None
+        history.append(item)
+    return {"match_id": match_id, "history": history}
 
 
 # ------------------------------------------------------------------ 正式更正
@@ -703,8 +743,8 @@ def _correct_match(ctx):
     reason = (ctx.body.get("reason") or "").strip()
     if not reason:
         raise bad_request("正式更正必须填写原因")
-    if match["result_version"] == 0:
-        raise bad_request("该场次尚无已确认结果，请直接提交成绩")
+    if match["result_version"] == 0 or match["status"] != "finished":
+        raise bad_request("该场次当前没有已确认结果，请直接提交成绩")
     sets = ctx.body.get("sets") or []
     events = ctx.body.get("events") or []
     result_status = ctx.body.get("result_status") or match["result_status"] or "normal"
@@ -723,13 +763,20 @@ def _correct_match(ctx):
         reset = _maybe_create_reset_match(ctx.conn, match, ctx.body.get("reset_resolutions"), ctx.user)
         stale = _stale_pools(ctx.conn, match["plan_id"]) if match["plan_id"] else []
         if match["plan_id"]:
-            adv = advancement.refresh_plan(ctx.conn, match["plan_id"])
-        revalidated = _revalidate_placements(ctx.conn, match["category_id"])
+            adv = advancement.refresh_plan(
+                ctx.conn, match["plan_id"], invalidation_reason=reason,
+                invalidated_by=ctx.user["id"], source_match_id=match_id)
+        revalidated = _revalidate_placements(
+            ctx.conn, match["category_id"],
+            any(item.get("invalidated") for item in adv["affected"]))
         security.audit(ctx.conn, ctx.user, "correct_match", "match", match_id,
                        {"reason": reason, "before": before,
                         "events_kept": keep_events,
                         "after": {"sets": sets, "result_status": result_status}})
-    return {"message": "成绩已更正", "affected": adv["affected"], "stale_pools": stale,
+    message = "成绩已更正"
+    if any(item.get("invalidated") for item in adv["affected"]):
+        message += "；受影响的下游旧成绩已作废并保留历史，请重新领取核对"
+    return {"message": message, "affected": adv["affected"], "stale_pools": stale,
             "reset_match_created": reset, "before": before, "placements": revalidated,
             "match": match_full_context(ctx.conn, match_id)}
 
@@ -760,10 +807,17 @@ def _cancel_match(ctx):
             "note": reason, "updated_at": db.now(ctx.conn)})
         _maybe_create_reset_match(ctx.conn, match, ctx.body.get("reset_resolutions"), ctx.user)
         stale = _stale_pools(ctx.conn, match["plan_id"]) if match["plan_id"] else []
-        adv = advancement.refresh_plan(ctx.conn, match["plan_id"]) if match["plan_id"] else {"affected": []}
-        revalidated = _revalidate_placements(ctx.conn, match["category_id"])
+        adv = advancement.refresh_plan(
+            ctx.conn, match["plan_id"], invalidation_reason=reason,
+            invalidated_by=ctx.user["id"], source_match_id=match_id) if match["plan_id"] else {"affected": []}
+        revalidated = _revalidate_placements(
+            ctx.conn, match["category_id"],
+            any(item.get("invalidated") for item in adv["affected"]))
         security.audit(ctx.conn, ctx.user, "cancel_match", "match", match_id, {"reason": reason})
-    return {"message": "已按现场确认结果记录", "affected": adv["affected"], "stale_pools": stale,
+    message = "已按现场确认结果记录"
+    if any(item.get("invalidated") for item in adv["affected"]):
+        message += "；受影响的下游旧成绩已作废并保留历史，请重新领取核对"
+    return {"message": message, "affected": adv["affected"], "stale_pools": stale,
             "placements": revalidated,
             "match": match_full_context(ctx.conn, match_id)}
 
@@ -810,7 +864,8 @@ def _review_reset_match(ctx):
                   "action": ctx.body.get("action"), "reason": ctx.body.get("reason")}
     created = _maybe_create_reset_match(ctx.conn, parent, [resolution], ctx.user)
     adv = advancement.refresh_plan(ctx.conn, parent["plan_id"])
-    revalidated = _revalidate_placements(ctx.conn, parent["category_id"])
+    revalidated = _revalidate_placements(
+        ctx.conn, parent["category_id"], any(item.get("invalidated") for item in adv["affected"]))
     return {"message": "重置赛已完成显式复核", "reset_match_created": created,
             "affected": adv["affected"], "placements": revalidated,
             "match": match_full_context(ctx.conn, match_id)}

@@ -1,6 +1,6 @@
 /* 离线页面资源：在线时优先取最新页面，断网时回退到已缓存副本（设计大纲 9.1、9.2）。
    比赛数据不在这里缓存：提交结果以服务器为准，未提交记录保存在 IndexedDB。 */
-const CACHE = 'stss-shell-v146';
+const CACHE = 'stss-shell-v149';
 const SHELL = [
   '/', '/index.html', '/display.html', '/print.html', '/css/app.css', '/manifest.webmanifest',
   '/favicon.svg', '/favicon.ico',
@@ -23,7 +23,7 @@ const SHELL = [
   '/js/drawDisplayModel.js', '/js/drawDisplay.js',
   '/js/resultImport.js',
   '/js/setupModel.js',
-  '/js/teamRules.js', '/js/teamRulesEditor.js',
+  '/js/teamRules.js', '/js/teamRulesEditor.js', '/js/stageRulesEditor.js',
   '/js/views/dashboard.js', '/js/views/setup.js', '/js/views/catalog.js', '/js/views/schedule.js',
   '/js/views/workspace.js',
   '/js/views/field.js',

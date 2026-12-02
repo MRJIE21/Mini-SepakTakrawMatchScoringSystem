@@ -1,0 +1,1002 @@
+{
+  "summary": {
+    "started_at": "2026-11-16T22:17:08+08:00",
+    "finished_at": "2026-11-16T22:17:10+08:00",
+    "base": "http://127.0.0.1:18083",
+    "requested_rounds": 3,
+    "rounds": [
+      {
+        "event_id": 2,
+        "category_id": 1,
+        "match_ids": [],
+        "fatal": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "duration_ms": 1084.01
+      },
+      {
+        "event_id": 3,
+        "category_id": 1,
+        "match_ids": [],
+        "fatal": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "duration_ms": 836.84
+      },
+      {
+        "event_id": 4,
+        "category_id": 1,
+        "match_ids": [],
+        "fatal": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "duration_ms": 838.63
+      }
+    ],
+    "timing": [
+      {
+        "id": "S01",
+        "title": "建赛与多角色授权",
+        "samples": 3,
+        "average_ms": 804.6,
+        "min_ms": 728.79,
+        "max_ms": 955.06
+      }
+    ],
+    "case_counts": {
+      "PASS": 3,
+      "FAIL": 6
+    },
+    "core_failures": [
+      {
+        "round": 1,
+        "id": "S02",
+        "title": "报名管理、幂等与数据校验",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "severity": "核心"
+      },
+      {
+        "round": 1,
+        "id": "FLOW-ABORT",
+        "title": "本轮后续流程",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "severity": "核心"
+      },
+      {
+        "round": 2,
+        "id": "S02",
+        "title": "报名管理、幂等与数据校验",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "severity": "核心"
+      },
+      {
+        "round": 2,
+        "id": "FLOW-ABORT",
+        "title": "本轮后续流程",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "severity": "核心"
+      },
+      {
+        "round": 3,
+        "id": "S02",
+        "title": "报名管理、幂等与数据校验",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "severity": "核心"
+      },
+      {
+        "round": 3,
+        "id": "FLOW-ABORT",
+        "title": "本轮后续流程",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+        "severity": "核心"
+      }
+    ],
+    "requirement_gaps": [],
+    "request_count": 87,
+    "average_request_ms": 31.63,
+    "p95_request_ms": 84.55
+  },
+  "cases": [
+    {
+      "round": 1,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "status": "PASS",
+      "details": "955.1 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+      "severity": "核心"
+    },
+    {
+      "round": 1,
+      "id": "FLOW-ABORT",
+      "title": "本轮后续流程",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+      "severity": "核心"
+    },
+    {
+      "round": 2,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "status": "PASS",
+      "details": "728.8 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+      "severity": "核心"
+    },
+    {
+      "round": 2,
+      "id": "FLOW-ABORT",
+      "title": "本轮后续流程",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+      "severity": "核心"
+    },
+    {
+      "round": 3,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "status": "PASS",
+      "details": "730.0 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+      "severity": "核心"
+    },
+    {
+      "round": 3,
+      "id": "FLOW-ABORT",
+      "title": "本轮后续流程",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/categories/1/enrollments 期望{400}，实际200: {'ok': True, 'participation_id': 5, 'team_id': 5, 'rev': 1, 'created': {'schools': [5], 'athletes': [13, 14], 'teams': [5]}, 'captain_id': None, 'profile_gaps': ['队员不足 3 人（当前 2 人）']}",
+      "severity": "核心"
+    }
+  ],
+  "steps": [
+    {
+      "round": 1,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "duration_ms": 955.06,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "duration_ms": 128.9,
+      "status": "FAIL"
+    },
+    {
+      "round": 2,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "duration_ms": 728.79,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "duration_ms": 108.01,
+      "status": "FAIL"
+    },
+    {
+      "round": 3,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "duration_ms": 729.95,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "duration_ms": 108.65,
+      "status": "FAIL"
+    }
+  ],
+  "requests": [
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 64.44,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"role_name\": \"赛事管理员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": [\"registration.delete\"]}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 12.41,
+      "response_preview": "{\"ok\": true, \"events\": [{\"id\": 1, \"uuid\": \"7d0c0085-03c7-4290-ad63-9bdecb4aac55\", \"name\": \"2026年毽球比赛验收测试赛\", \"start_date\": \"\", \"end_date\": \"\", \"location\": \"\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:09:07\", \"categories\": 4, \"schools\": 0, \"finished_matches\": 0}], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/events/full",
+      "status": 200,
+      "duration_ms": 142.35,
+      "response_preview": "{\"ok\": true, \"event_id\": 2, \"event_uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"group_id\": 1, \"category_id\": 1}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 4.27,
+      "response_preview": "{\"ok\": true, \"users\": [{\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"active\": 1, \"created_at\": \"2026-11-16 22:06:04\", \"role_name\": \"赛事管理员\", \"event_ids\": null, \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}], \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 42.24,
+      "response_preview": "{\"ok\": true, \"user_id\": 2, \"snapshot_sync_pending\": true}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/2",
+      "status": 200,
+      "duration_ms": 8.52,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 42.42,
+      "response_preview": "{\"ok\": true, \"user_id\": 3, \"snapshot_sync_pending\": true}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/3",
+      "status": 200,
+      "duration_ms": 16.72,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 43.73,
+      "response_preview": "{\"ok\": true, \"user_id\": 4, \"snapshot_sync_pending\": true}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/4",
+      "status": 200,
+      "duration_ms": 3.8,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 56.66,
+      "response_preview": "{\"ok\": true, \"user_id\": 5, \"snapshot_sync_pending\": true}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/5",
+      "status": 200,
+      "duration_ms": 22.81,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 53.63,
+      "response_preview": "{\"ok\": true, \"user_id\": 6, \"snapshot_sync_pending\": true}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/6",
+      "status": 200,
+      "duration_ms": 18.39,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 42.79,
+      "response_preview": "{\"ok\": true, \"user_id\": 7, \"snapshot_sync_pending\": true}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/7",
+      "status": 200,
+      "duration_ms": 17.4,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 59.73,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"role_name\": \"编排与成绩人员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 58.87,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 43.64,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 45.08,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 5, \"username\": \"viewer\", \"display_name\": \"成绩查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 44.03,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 6, \"username\": \"outsider\", \"display_name\": \"外赛事查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "display_operator",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 53.08,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 7, \"username\": \"display\", \"display_name\": \"大屏操作员\", \"role\": \"display_operator\", \"role_name\": \"大屏操作员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 403,
+      "duration_ms": 13.62,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"赛事结构只能由管理员维护\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 18.35,
+      "response_preview": "{\"ok\": true, \"events\": [], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events/2/structure",
+      "status": 403,
+      "duration_ms": 16.54,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"账号未分配该赛事，请联系管理员\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/2/structure",
+      "status": 200,
+      "duration_ms": 7.33,
+      "response_preview": "{\"ok\": true, \"event\": {\"id\": 2, \"uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"name\": \"毽球验收自动演练-第1轮-57b48\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:08\"}, \"settings_lock\": {\"locked\": false, \"version\": 0}, \"groups\": [{\"id\": 1, \"event_id\": 2, \"code\": \"OPEN\", \"name\": \"公开组\", \"seq\": 1, \"categories\": [{\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"participants\": 0, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · "
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 28.23,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 27.31,
+      "response_preview": "{\"ok\": true, \"participation_id\": 2, \"team_id\": 2, \"rev\": 1, \"created\": {\"schools\": [2], \"athletes\": [4, 5, 6], \"teams\": [2]}, \"captain_id\": 4, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 16.92,
+      "response_preview": "{\"ok\": true, \"participation_id\": 3, \"team_id\": 3, \"rev\": 1, \"created\": {\"schools\": [3], \"athletes\": [7, 8, 9], \"teams\": [3]}, \"captain_id\": 7, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 16.85,
+      "response_preview": "{\"ok\": true, \"participation_id\": 4, \"team_id\": 4, \"rev\": 1, \"created\": {\"schools\": [4], \"athletes\": [10, 11, 12], \"teams\": [4]}, \"captain_id\": 10, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 7.4,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": [], \"replayed\": true}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 403,
+      "duration_ms": 14.74,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 16.65,
+      "response_preview": "{\"ok\": true, \"participation_id\": 5, \"team_id\": 5, \"rev\": 1, \"created\": {\"schools\": [5], \"athletes\": [13, 14], \"teams\": [5]}, \"captain_id\": null, \"profile_gaps\": [\"队员不足 3 人（当前 2 人）\"]}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 78.12,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"role_name\": \"赛事管理员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": [\"registration.delete\"]}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 9.9,
+      "response_preview": "{\"ok\": true, \"events\": [{\"id\": 1, \"uuid\": \"7d0c0085-03c7-4290-ad63-9bdecb4aac55\", \"name\": \"2026年毽球比赛验收测试赛\", \"start_date\": \"\", \"end_date\": \"\", \"location\": \"\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:09:07\", \"categories\": 4, \"schools\": 0, \"finished_matches\": 0}, {\"id\": 2, \"uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"name\": \"毽球验收自动演练-第1轮-57b48\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:08\", \"categories\": 4, \"schools\": 5, \"finished_matches\": 0}], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/events/full",
+      "status": 200,
+      "duration_ms": 149.78,
+      "response_preview": "{\"ok\": true, \"event_id\": 3, \"event_uuid\": \"bb861661-87b3-4742-b04c-5203d1e45a5c\", \"group_id\": 1, \"category_id\": 1}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 14.03,
+      "response_preview": "{\"ok\": true, \"users\": [{\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"active\": 1, \"created_at\": \"2026-11-16 22:06:04\", \"role_name\": \"赛事管理员\", \"event_ids\": null, \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"编排与成绩人员\", \"event_ids\": [2], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2], \"snapshot_sync_pending\": 0, \"snaps"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/2",
+      "status": 200,
+      "duration_ms": 17.74,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/3",
+      "status": 200,
+      "duration_ms": 18.71,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/4",
+      "status": 200,
+      "duration_ms": 8.57,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/5",
+      "status": 200,
+      "duration_ms": 17.25,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/6",
+      "status": 200,
+      "duration_ms": 7.93,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/7",
+      "status": 200,
+      "duration_ms": 17.98,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 42.97,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"role_name\": \"编排与成绩人员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 43.05,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 73.08,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 65.74,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 5, \"username\": \"viewer\", \"display_name\": \"成绩查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 44.16,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 6, \"username\": \"outsider\", \"display_name\": \"外赛事查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "display_operator",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 43.92,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 7, \"username\": \"display\", \"display_name\": \"大屏操作员\", \"role\": \"display_operator\", \"role_name\": \"大屏操作员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 403,
+      "duration_ms": 13.15,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"赛事结构只能由管理员维护\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 26.7,
+      "response_preview": "{\"ok\": true, \"events\": [], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events/3/structure",
+      "status": 403,
+      "duration_ms": 16.98,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"账号未分配该赛事，请联系管理员\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/3/structure",
+      "status": 200,
+      "duration_ms": 17.56,
+      "response_preview": "{\"ok\": true, \"event\": {\"id\": 3, \"uuid\": \"bb861661-87b3-4742-b04c-5203d1e45a5c\", \"name\": \"毽球验收自动演练-第2轮-55747\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:09\"}, \"settings_lock\": {\"locked\": false, \"version\": 0}, \"groups\": [{\"id\": 1, \"event_id\": 3, \"code\": \"OPEN\", \"name\": \"公开组\", \"seq\": 1, \"categories\": [{\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"participants\": 0, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · "
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 25.0,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.1,
+      "response_preview": "{\"ok\": true, \"participation_id\": 2, \"team_id\": 2, \"rev\": 1, \"created\": {\"schools\": [2], \"athletes\": [4, 5, 6], \"teams\": [2]}, \"captain_id\": 4, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.27,
+      "response_preview": "{\"ok\": true, \"participation_id\": 3, \"team_id\": 3, \"rev\": 1, \"created\": {\"schools\": [3], \"athletes\": [7, 8, 9], \"teams\": [3]}, \"captain_id\": 7, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.56,
+      "response_preview": "{\"ok\": true, \"participation_id\": 4, \"team_id\": 4, \"rev\": 1, \"created\": {\"schools\": [4], \"athletes\": [10, 11, 12], \"teams\": [4]}, \"captain_id\": 10, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 15.87,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": [], \"replayed\": true}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 403,
+      "duration_ms": 13.48,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.18,
+      "response_preview": "{\"ok\": true, \"participation_id\": 5, \"team_id\": 5, \"rev\": 1, \"created\": {\"schools\": [5], \"athletes\": [13, 14], \"teams\": [5]}, \"captain_id\": null, \"profile_gaps\": [\"队员不足 3 人（当前 2 人）\"]}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 53.68,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"role_name\": \"赛事管理员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": [\"registration.delete\"]}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 12.34,
+      "response_preview": "{\"ok\": true, \"events\": [{\"id\": 1, \"uuid\": \"7d0c0085-03c7-4290-ad63-9bdecb4aac55\", \"name\": \"2026年毽球比赛验收测试赛\", \"start_date\": \"\", \"end_date\": \"\", \"location\": \"\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:09:07\", \"categories\": 4, \"schools\": 0, \"finished_matches\": 0}, {\"id\": 2, \"uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"name\": \"毽球验收自动演练-第1轮-57b48\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:08\", \"categories\": 4, \"schools\": 5, \"finished_matches\": 0}, {\"id\": 3, \"uuid\": \"bb861661-87b3-4742-b04c-5203d1e45a5c\", \"name\": \"毽球验收自动演练-第2轮-55747\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-1"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/events/full",
+      "status": 200,
+      "duration_ms": 143.25,
+      "response_preview": "{\"ok\": true, \"event_id\": 4, \"event_uuid\": \"f07e2825-55e2-45d4-90f6-501a1a31ffa6\", \"group_id\": 1, \"category_id\": 1}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 4.22,
+      "response_preview": "{\"ok\": true, \"users\": [{\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"active\": 1, \"created_at\": \"2026-11-16 22:06:04\", \"role_name\": \"赛事管理员\", \"event_ids\": null, \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"编排与成绩人员\", \"event_ids\": [2, 3], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3], \"snapshot_sync_pending\": "
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/2",
+      "status": 200,
+      "duration_ms": 9.37,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/3",
+      "status": 200,
+      "duration_ms": 10.92,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/4",
+      "status": 200,
+      "duration_ms": 18.71,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/5",
+      "status": 200,
+      "duration_ms": 18.27,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/6",
+      "status": 200,
+      "duration_ms": 17.45,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/7",
+      "status": 200,
+      "duration_ms": 18.44,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 58.29,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"role_name\": \"编排与成绩人员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 46.4,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 88.84,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 76.22,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 5, \"username\": \"viewer\", \"display_name\": \"成绩查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 54.9,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 6, \"username\": \"outsider\", \"display_name\": \"外赛事查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "display_operator",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 43.98,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 7, \"username\": \"display\", \"display_name\": \"大屏操作员\", \"role\": \"display_operator\", \"role_name\": \"大屏操作员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 403,
+      "duration_ms": 3.93,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"赛事结构只能由管理员维护\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 25.03,
+      "response_preview": "{\"ok\": true, \"events\": [], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events/4/structure",
+      "status": 403,
+      "duration_ms": 16.52,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"账号未分配该赛事，请联系管理员\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/4/structure",
+      "status": 200,
+      "duration_ms": 7.61,
+      "response_preview": "{\"ok\": true, \"event\": {\"id\": 4, \"uuid\": \"f07e2825-55e2-45d4-90f6-501a1a31ffa6\", \"name\": \"毽球验收自动演练-第3轮-9bc79\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:10\"}, \"settings_lock\": {\"locked\": false, \"version\": 0}, \"groups\": [{\"id\": 1, \"event_id\": 4, \"code\": \"OPEN\", \"name\": \"公开组\", \"seq\": 1, \"categories\": [{\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"participants\": 0, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · "
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 25.39,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 22.76,
+      "response_preview": "{\"ok\": true, \"participation_id\": 2, \"team_id\": 2, \"rev\": 1, \"created\": {\"schools\": [2], \"athletes\": [4, 5, 6], \"teams\": [2]}, \"captain_id\": 4, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.68,
+      "response_preview": "{\"ok\": true, \"participation_id\": 3, \"team_id\": 3, \"rev\": 1, \"created\": {\"schools\": [3], \"athletes\": [7, 8, 9], \"teams\": [3]}, \"captain_id\": 7, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 12.98,
+      "response_preview": "{\"ok\": true, \"participation_id\": 4, \"team_id\": 4, \"rev\": 1, \"created\": {\"schools\": [4], \"athletes\": [10, 11, 12], \"teams\": [4]}, \"captain_id\": 10, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 15.79,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": [], \"replayed\": true}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 403,
+      "duration_ms": 4.2,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.34,
+      "response_preview": "{\"ok\": true, \"participation_id\": 5, \"team_id\": 5, \"rev\": 1, \"created\": {\"schools\": [5], \"athletes\": [13, 14], \"teams\": [5]}, \"captain_id\": null, \"profile_gaps\": [\"队员不足 3 人（当前 2 人）\"]}"
+    }
+  ]
+}

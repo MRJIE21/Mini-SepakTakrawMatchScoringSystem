@@ -6,7 +6,7 @@ import json
 from .. import db
 from ..domain import slots as slotmod
 from ..domain import validation, advancement
-from ..errors import not_found
+from ..errors import conflict, not_found
 
 GENDER_NAMES = {"male": "男子", "female": "女子"}
 KIND_NAMES = {"team": "三人赛", "individual": "个人赛"}
@@ -91,6 +91,21 @@ def category_context(conn, category_id: int) -> dict:
     if row is None:
         raise not_found(f"项目不存在（id={category_id}）")
     return dict(row)
+
+
+def team_points_multiplier(conn, event_id: int) -> int:
+    """三人赛团体总分倍率（赛事设置，1—10，默认 2）。"""
+    row = db.q1(conn, 'SELECT team_points_multiplier FROM events WHERE id=?', (event_id,))
+    if row is None:
+        raise not_found('赛事不存在')
+    value = row['team_points_multiplier']
+    if type(value) is not int or not 1 <= value <= 10:
+        raise conflict('赛事团体总分倍率异常，请联系管理员核对', code='invalid_multiplier')
+    return value
+
+
+def multiplier_label(value: int) -> str:
+    return '双倍' if value == 2 else f'{value} 倍'
 
 
 def active_plan(conn, category_id: int):

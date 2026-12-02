@@ -4,6 +4,8 @@ from __future__ import annotations
 import copy
 
 PURPOSES = ('group', 'knockout', 'placement', 'manual')
+PAIRINGS = ('same_rank', 'cross')
+CLASSIFICATIONS = ('top4', 'full')
 
 
 def integer(value, label, minimum=1, maximum=10000):
@@ -12,8 +14,32 @@ def integer(value, label, minimum=1, maximum=10000):
     return value
 
 
-def group_entries(pools, ranks):
+def cross_slots(pool_count, ranks):
+    """Adjacent groups swap their ranks: A1-B2 / B1-A2. Entries order is untouched."""
+    slots, required = [], []
+    for start in range(0, len(ranks), 2):
+        top = start * pool_count
+        lower = top + pool_count if start + 1 < len(ranks) else None
+        for index in range(0, pool_count, 2):
+            left, right = top + index, top + index + 1
+            if index + 1 >= pool_count:
+                slots.extend((left, None))
+                if lower is not None:
+                    slots.extend((lower, None))
+            elif lower is not None:
+                slots.extend((left, lower + index + 1, right, lower + index))
+                required.append([left, lower + index + 1])
+                required.append([right, lower + index])
+            else:
+                slots.extend((left, right))
+                required.append([left, right])
+    return slots, required
+
+
+def group_entries(pools, ranks, pairing='same_rank'):
     """Rank-major order, adjacent groups; odd final group has an explicit BYE."""
+    if pairing not in PAIRINGS:
+        raise ValueError('首轮配对方式须为同名次相邻或交叉')
     entries, slots, required = [], [], []
     for rank in ranks:
         offset = len(entries)
@@ -28,6 +54,8 @@ def group_entries(pools, ranks):
                 required.append([left, left + 1])
             else:
                 slots.extend((left, None))
+    if pairing == 'cross':
+        slots, required = cross_slots(len(pools), ranks)
     return entries, slots, required
 
 
@@ -111,14 +139,21 @@ def compile_stage(definition):
         return nodes[:cut] + [item for node in nodes[cut:] for item in (node, bye)]
 
     if purpose == 'knockout':
+        classification = data.get('classification', 'top4')
+        if classification not in CLASSIFICATIONS:
+            raise ValueError('淘汰赛名次范围须为1—4名或1—8名')
+        if classification == 'full' and (len(entries) != 8 or any(index is None for index in slots)):
+            raise ValueError('决出 1—8 名需要 4 个小组、每组 2 支晋级队')
         current, round_no = first, 1
-        semifinal_losers = []
+        semifinal_losers, first_losers = [], []
         while len([node for node in current if node['type'] != 'bye']) > 1:
             count = len([node for node in current if node['type'] != 'bye'])
             label = '冠亚军赛' if count == 2 else '半决赛' if count == 4 and len(current) == 4 else f'淘汰赛第{round_no}轮'
             winners, losers = layer(current, round_no, label)
             if count == 4 and len(current) == 4:
                 semifinal_losers = losers
+            if round_no == 1:
+                first_losers = losers
             if count == 2:
                 final = result['matches'][-1]
                 final.update(role='final', winner_rank=1, loser_rank=2)
@@ -127,6 +162,16 @@ def compile_stage(definition):
             raise ValueError('当前签位不能完整产生两场半决赛，请调整轮空位置')
         add(*semifinal_losers, round_no - 1, '三四名决赛', role='bronze', winner=3, loser=4)
         result.update(rank_from=1, rank_to=4)
+        if classification == 'full':
+            # 8 队无轮空：首轮 4 场，第 2 轮半决赛，第 3 轮决赛轮；败者组按同轮次补齐 5—8 名。
+            won, lost = [], []
+            for index in range(0, len(first_losers), 2):
+                win, lose = add(first_losers[index], first_losers[index + 1], 2, '第5—8名首轮')
+                won.append(win)
+                lost.append(lose)
+            add(won[0], won[1], 3, '第5—6名', role='placement', winner=5, loser=6)
+            add(lost[0], lost[1], 3, '第7—8名', role='placement', winner=7, loser=8)
+            result.update(rank_from=1, rank_to=8)
     else:
         start = integer(data.get('rank_from'), '起始名次')
         end = integer(data.get('rank_to'), '结束名次')

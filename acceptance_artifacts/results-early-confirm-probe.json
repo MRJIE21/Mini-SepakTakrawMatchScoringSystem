@@ -1,0 +1,2351 @@
+{
+  "summary": {
+    "started_at": "2026-11-16T22:19:04+08:00",
+    "finished_at": "2026-11-16T22:19:09+08:00",
+    "base": "http://127.0.0.1:18083",
+    "requested_rounds": 3,
+    "rounds": [
+      {
+        "event_id": 5,
+        "category_id": 1,
+        "match_ids": [
+          1,
+          2
+        ],
+        "fatal": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验1B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验1C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:06', 'confirmation_basis': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': 'e5d3347eb85ce6983ca5ad22df16573da65ba17a6fe8e808bf302e387e87bbcc', 'needs_reconfirm': False, 'confirmed': True}}",
+        "duration_ms": 1363.06
+      },
+      {
+        "event_id": 6,
+        "category_id": 1,
+        "match_ids": [
+          1,
+          2
+        ],
+        "fatal": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 1, 'label': '验2A', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验2C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:07', 'confirmation_basis': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 1, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': '09526fb0962f3463ad0e4ba3d76ebbdf76a3ae8ae82c438508f0b344a286e95b', 'needs_reconfirm': False, 'confirmed': True}}",
+        "duration_ms": 1280.76
+      },
+      {
+        "event_id": 7,
+        "category_id": 1,
+        "match_ids": [
+          1,
+          2
+        ],
+        "fatal": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验3B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 4, 'label': '验3D', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:09', 'confirmation_basis': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 4, 'status': 'confirmed'}], 'base_confirmation': '2e159f2ff48febc88cdceca406e8fe2a0aeea30cc4eb79a99a7c9f10de62b833', 'needs_reconfirm': False, 'confirmed': True}}",
+        "duration_ms": 2113.48
+      }
+    ],
+    "timing": [
+      {
+        "id": "S01",
+        "title": "建赛与多角色授权",
+        "samples": 3,
+        "average_ms": 712.68,
+        "min_ms": 701.8,
+        "max_ms": 730.61
+      },
+      {
+        "id": "S02",
+        "title": "报名管理、幂等与数据校验",
+        "samples": 3,
+        "average_ms": 154.69,
+        "min_ms": 131.93,
+        "max_ms": 173.5
+      },
+      {
+        "id": "S03",
+        "title": "种子抽签、完整揭晓与分组确认",
+        "samples": 3,
+        "average_ms": 95.68,
+        "min_ms": 72.04,
+        "max_ms": 112.89
+      },
+      {
+        "id": "S04",
+        "title": "赛程草稿隔离、管理员确认与发布",
+        "samples": 3,
+        "average_ms": 116.34,
+        "min_ms": 105.25,
+        "max_ms": 132.65
+      },
+      {
+        "id": "S05",
+        "title": "场地时间自动编排与冲突校验",
+        "samples": 3,
+        "average_ms": 76.67,
+        "min_ms": 66.93,
+        "max_ms": 82.43
+      },
+      {
+        "id": "S06",
+        "title": "小组检录能力探测",
+        "samples": 3,
+        "average_ms": 7.48,
+        "min_ms": 4.0,
+        "max_ms": 14.41
+      }
+    ],
+    "case_counts": {
+      "PASS": 18,
+      "FAIL": 9
+    },
+    "core_failures": [
+      {
+        "round": 1,
+        "id": "S07",
+        "title": "多人小组计分、异常比分与幂等恢复",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验1B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验1C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:06', 'confirmation_basis': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': 'e5d3347eb85ce6983ca5ad22df16573da65ba17a6fe8e808bf302e387e87bbcc', 'needs_reconfirm': False, 'confirmed': True}}",
+        "severity": "核心"
+      },
+      {
+        "round": 1,
+        "id": "FLOW-ABORT",
+        "title": "本轮后续流程",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验1B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验1C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:06', 'confirmation_basis': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': 'e5d3347eb85ce6983ca5ad22df16573da65ba17a6fe8e808bf302e387e87bbcc', 'needs_reconfirm': False, 'confirmed': True}}",
+        "severity": "核心"
+      },
+      {
+        "round": 2,
+        "id": "S07",
+        "title": "多人小组计分、异常比分与幂等恢复",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 1, 'label': '验2A', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验2C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:07', 'confirmation_basis': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 1, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': '09526fb0962f3463ad0e4ba3d76ebbdf76a3ae8ae82c438508f0b344a286e95b', 'needs_reconfirm': False, 'confirmed': True}}",
+        "severity": "核心"
+      },
+      {
+        "round": 2,
+        "id": "FLOW-ABORT",
+        "title": "本轮后续流程",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 1, 'label': '验2A', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验2C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:07', 'confirmation_basis': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 1, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': '09526fb0962f3463ad0e4ba3d76ebbdf76a3ae8ae82c438508f0b344a286e95b', 'needs_reconfirm': False, 'confirmed': True}}",
+        "severity": "核心"
+      },
+      {
+        "round": 3,
+        "id": "S07",
+        "title": "多人小组计分、异常比分与幂等恢复",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验3B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 4, 'label': '验3D', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:09', 'confirmation_basis': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 4, 'status': 'confirmed'}], 'base_confirmation': '2e159f2ff48febc88cdceca406e8fe2a0aeea30cc4eb79a99a7c9f10de62b833', 'needs_reconfirm': False, 'confirmed': True}}",
+        "severity": "核心"
+      },
+      {
+        "round": 3,
+        "id": "FLOW-ABORT",
+        "title": "本轮后续流程",
+        "status": "FAIL",
+        "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验3B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 4, 'label': '验3D', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:09', 'confirmation_basis': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 4, 'status': 'confirmed'}], 'base_confirmation': '2e159f2ff48febc88cdceca406e8fe2a0aeea30cc4eb79a99a7c9f10de62b833', 'needs_reconfirm': False, 'confirmed': True}}",
+        "severity": "核心"
+      }
+    ],
+    "requirement_gaps": [
+      {
+        "round": 1,
+        "id": "AT-CHECKIN",
+        "title": "运动员/队伍检录、迟到与缺席状态",
+        "status": "FAIL",
+        "details": "接口与页面均未见检录模块，探测返回 404",
+        "severity": "需求缺失"
+      },
+      {
+        "round": 2,
+        "id": "AT-CHECKIN",
+        "title": "运动员/队伍检录、迟到与缺席状态",
+        "status": "FAIL",
+        "details": "接口与页面均未见检录模块，探测返回 404",
+        "severity": "需求缺失"
+      },
+      {
+        "round": 3,
+        "id": "AT-CHECKIN",
+        "title": "运动员/队伍检录、迟到与缺席状态",
+        "status": "FAIL",
+        "details": "接口与页面均未见检录模块，探测返回 404",
+        "severity": "需求缺失"
+      }
+    ],
+    "request_count": 201,
+    "average_request_ms": 27.05,
+    "p95_request_ms": 61.54
+  },
+  "cases": [
+    {
+      "round": 1,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "status": "PASS",
+      "details": "705.6 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "status": "PASS",
+      "details": "158.6 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "S03",
+      "title": "种子抽签、完整揭晓与分组确认",
+      "status": "PASS",
+      "details": "102.1 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "S04",
+      "title": "赛程草稿隔离、管理员确认与发布",
+      "status": "PASS",
+      "details": "111.1 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "S05",
+      "title": "场地时间自动编排与冲突校验",
+      "status": "PASS",
+      "details": "82.4 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "AT-CHECKIN",
+      "title": "运动员/队伍检录、迟到与缺席状态",
+      "status": "FAIL",
+      "details": "接口与页面均未见检录模块，探测返回 404",
+      "severity": "需求缺失"
+    },
+    {
+      "round": 1,
+      "id": "S06",
+      "title": "小组检录能力探测",
+      "status": "PASS",
+      "details": "14.4 ms",
+      "severity": ""
+    },
+    {
+      "round": 1,
+      "id": "S07",
+      "title": "多人小组计分、异常比分与幂等恢复",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验1B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验1C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:06', 'confirmation_basis': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': 'e5d3347eb85ce6983ca5ad22df16573da65ba17a6fe8e808bf302e387e87bbcc', 'needs_reconfirm': False, 'confirmed': True}}",
+      "severity": "核心"
+    },
+    {
+      "round": 1,
+      "id": "FLOW-ABORT",
+      "title": "本轮后续流程",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验1B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验1C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:06', 'confirmation_basis': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '1e6697b6f658063c725b887b17d1739f14e80e7edc3efa2b6373bdca95b3e4ce', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': 'e5d3347eb85ce6983ca5ad22df16573da65ba17a6fe8e808bf302e387e87bbcc', 'needs_reconfirm': False, 'confirmed': True}}",
+      "severity": "核心"
+    },
+    {
+      "round": 2,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "status": "PASS",
+      "details": "701.8 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "status": "PASS",
+      "details": "131.9 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "S03",
+      "title": "种子抽签、完整揭晓与分组确认",
+      "status": "PASS",
+      "details": "72.0 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "S04",
+      "title": "赛程草稿隔离、管理员确认与发布",
+      "status": "PASS",
+      "details": "105.2 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "S05",
+      "title": "场地时间自动编排与冲突校验",
+      "status": "PASS",
+      "details": "66.9 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "AT-CHECKIN",
+      "title": "运动员/队伍检录、迟到与缺席状态",
+      "status": "FAIL",
+      "details": "接口与页面均未见检录模块，探测返回 404",
+      "severity": "需求缺失"
+    },
+    {
+      "round": 2,
+      "id": "S06",
+      "title": "小组检录能力探测",
+      "status": "PASS",
+      "details": "4.0 ms",
+      "severity": ""
+    },
+    {
+      "round": 2,
+      "id": "S07",
+      "title": "多人小组计分、异常比分与幂等恢复",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 1, 'label': '验2A', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验2C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:07', 'confirmation_basis': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 1, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': '09526fb0962f3463ad0e4ba3d76ebbdf76a3ae8ae82c438508f0b344a286e95b', 'needs_reconfirm': False, 'confirmed': True}}",
+      "severity": "核心"
+    },
+    {
+      "round": 2,
+      "id": "FLOW-ABORT",
+      "title": "本轮后续流程",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 1, 'label': '验2A', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 3, 'label': '验2C', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:07', 'confirmation_basis': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': 'b589e52290d677d7bc7a121414eeb90d402da51bf3d482118c9ff0caa8d825aa', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 1, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 3, 'status': 'confirmed'}], 'base_confirmation': '09526fb0962f3463ad0e4ba3d76ebbdf76a3ae8ae82c438508f0b344a286e95b', 'needs_reconfirm': False, 'confirmed': True}}",
+      "severity": "核心"
+    },
+    {
+      "round": 3,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "status": "PASS",
+      "details": "730.6 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "status": "PASS",
+      "details": "173.5 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "S03",
+      "title": "种子抽签、完整揭晓与分组确认",
+      "status": "PASS",
+      "details": "112.9 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "S04",
+      "title": "赛程草稿隔离、管理员确认与发布",
+      "status": "PASS",
+      "details": "132.7 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "S05",
+      "title": "场地时间自动编排与冲突校验",
+      "status": "PASS",
+      "details": "80.7 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "AT-CHECKIN",
+      "title": "运动员/队伍检录、迟到与缺席状态",
+      "status": "FAIL",
+      "details": "接口与页面均未见检录模块，探测返回 404",
+      "severity": "需求缺失"
+    },
+    {
+      "round": 3,
+      "id": "S06",
+      "title": "小组检录能力探测",
+      "status": "PASS",
+      "details": "4.0 ms",
+      "severity": ""
+    },
+    {
+      "round": 3,
+      "id": "S07",
+      "title": "多人小组计分、异常比分与幂等恢复",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验3B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 4, 'label': '验3D', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:09', 'confirmation_basis': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 4, 'status': 'confirmed'}], 'base_confirmation': '2e159f2ff48febc88cdceca406e8fe2a0aeea30cc4eb79a99a7c9f10de62b833', 'needs_reconfirm': False, 'confirmed': True}}",
+      "severity": "核心"
+    },
+    {
+      "round": 3,
+      "id": "FLOW-ABORT",
+      "title": "本轮后续流程",
+      "status": "FAIL",
+      "details": "AssertionError: POST /api/pools/1/confirm 期望{409}，实际200: {'ok': True, 'message': '已确认 2 个名次', 'affected': [], 'placements': {'updated': 0, 'invalidated': [], 'conflicts': []}, 'manual_review': [], 'standings': {'rows': [{'participation_id': 2, 'label': '验3B', 'played': 1, 'wins': 1, 'losses': 0, 'forfeits': 0, 'points': 2, 'sets_won': 2, 'sets_lost': 1, 'points_won': 42, 'points_lost': 34, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '2', 2, 1], 'z_value': ['num', '21/17', 42, 34], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 1, 'rank': 1, 'c_text': '2/1', 'z_text': '42/34', 'c_number': 2.0, 'z_number': 1.2352941176470589, 'ratio_note': '', 'pool_rank': 1, 'project_rank': 1, 'project_rank_text': '第1名'}, {'participation_id': 4, 'label': '验3D', 'played': 1, 'wins': 0, 'losses': 1, 'forfeits': 0, 'points': 1, 'sets_won': 1, 'sets_lost': 2, 'points_won': 34, 'points_lost': 42, 'lot_value': None, 'byes': 0, 'bye_win': False, 'c_value': ['num', '1/2', 1, 2], 'z_value': ['num', '17/21', 34, 42], 'status': 'ok', 'tie_set': '', 'rank_from': None, 'rank_to': None, 'by_lot': False, 'position': 2, 'rank': 2, 'c_text': '1/2', 'z_text': '34/42', 'c_number': 0.5, 'z_number': 0.8095238095238095, 'ratio_note': '', 'pool_rank': 2, 'project_rank': 2, 'project_rank_text': '第2名'}], 'unresolved': [], 'excluded': [], 'pool': {'id': 1, 'stage_id': 1, 'name': 'A组', 'kind': 'group', 'seq': 1, 'status': 'confirmed', 'rank_from': None, 'rank_to': None, 'confirmed_by': 2, 'confirmed_at': '2026-11-16 22:19:09', 'confirmation_basis': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'confirmation_resolutions': '[]'}, 'bye_award': 'none', 'points_scheme': {'win': 2, 'loss': 1, 'forfeit': 0}, 'base_results': '08b30d0036ec2bda75be96d8541224b97b1eba3d67186f832b473edd9ce116ad', 'incomplete_matches': [], 'snapshot': [{'rank_no': 1, 'participation_id': 2, 'status': 'confirmed'}, {'rank_no': 2, 'participation_id': 4, 'status': 'confirmed'}], 'base_confirmation': '2e159f2ff48febc88cdceca406e8fe2a0aeea30cc4eb79a99a7c9f10de62b833', 'needs_reconfirm': False, 'confirmed': True}}",
+      "severity": "核心"
+    }
+  ],
+  "steps": [
+    {
+      "round": 1,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "duration_ms": 705.63,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "duration_ms": 158.63,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S03",
+      "title": "种子抽签、完整揭晓与分组确认",
+      "duration_ms": 102.12,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S04",
+      "title": "赛程草稿隔离、管理员确认与发布",
+      "duration_ms": 111.12,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S05",
+      "title": "场地时间自动编排与冲突校验",
+      "duration_ms": 82.43,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S06",
+      "title": "小组检录能力探测",
+      "duration_ms": 14.41,
+      "status": "PASS"
+    },
+    {
+      "round": 1,
+      "id": "S07",
+      "title": "多人小组计分、异常比分与幂等恢复",
+      "duration_ms": 188.63,
+      "status": "FAIL"
+    },
+    {
+      "round": 2,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "duration_ms": 701.8,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "duration_ms": 131.93,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S03",
+      "title": "种子抽签、完整揭晓与分组确认",
+      "duration_ms": 72.04,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S04",
+      "title": "赛程草稿隔离、管理员确认与发布",
+      "duration_ms": 105.25,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S05",
+      "title": "场地时间自动编排与冲突校验",
+      "duration_ms": 66.93,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S06",
+      "title": "小组检录能力探测",
+      "duration_ms": 4.0,
+      "status": "PASS"
+    },
+    {
+      "round": 2,
+      "id": "S07",
+      "title": "多人小组计分、异常比分与幂等恢复",
+      "duration_ms": 198.74,
+      "status": "FAIL"
+    },
+    {
+      "round": 3,
+      "id": "S01",
+      "title": "建赛与多角色授权",
+      "duration_ms": 730.61,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S02",
+      "title": "报名管理、幂等与数据校验",
+      "duration_ms": 173.5,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S03",
+      "title": "种子抽签、完整揭晓与分组确认",
+      "duration_ms": 112.89,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S04",
+      "title": "赛程草稿隔离、管理员确认与发布",
+      "duration_ms": 132.65,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S05",
+      "title": "场地时间自动编排与冲突校验",
+      "duration_ms": 80.66,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S06",
+      "title": "小组检录能力探测",
+      "duration_ms": 4.03,
+      "status": "PASS"
+    },
+    {
+      "round": 3,
+      "id": "S07",
+      "title": "多人小组计分、异常比分与幂等恢复",
+      "duration_ms": 879.06,
+      "status": "FAIL"
+    }
+  ],
+  "requests": [
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 65.32,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"role_name\": \"赛事管理员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": [\"registration.delete\"]}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 17.53,
+      "response_preview": "{\"ok\": true, \"events\": [{\"id\": 1, \"uuid\": \"7d0c0085-03c7-4290-ad63-9bdecb4aac55\", \"name\": \"2026年毽球比赛验收测试赛\", \"start_date\": \"\", \"end_date\": \"\", \"location\": \"\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:09:07\", \"categories\": 4, \"schools\": 0, \"finished_matches\": 0}, {\"id\": 2, \"uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"name\": \"毽球验收自动演练-第1轮-57b48\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:08\", \"categories\": 4, \"schools\": 5, \"finished_matches\": 0}, {\"id\": 3, \"uuid\": \"bb861661-87b3-4742-b04c-5203d1e45a5c\", \"name\": \"毽球验收自动演练-第2轮-55747\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-1"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/events/full",
+      "status": 200,
+      "duration_ms": 153.54,
+      "response_preview": "{\"ok\": true, \"event_id\": 5, \"event_uuid\": \"0d2347ba-a1ff-42df-8239-e1114519c1bd\", \"group_id\": 1, \"category_id\": 1}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 4.33,
+      "response_preview": "{\"ok\": true, \"users\": [{\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"active\": 1, \"created_at\": \"2026-11-16 22:06:04\", \"role_name\": \"赛事管理员\", \"event_ids\": null, \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"编排与成绩人员\", \"event_ids\": [2, 3, 4], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3, 4], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3, 4], \"snapshot_sync_p"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/2",
+      "status": 200,
+      "duration_ms": 7.2,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/3",
+      "status": 200,
+      "duration_ms": 6.34,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/4",
+      "status": 200,
+      "duration_ms": 8.38,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/5",
+      "status": 200,
+      "duration_ms": 9.81,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/6",
+      "status": 200,
+      "duration_ms": 9.97,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/7",
+      "status": 200,
+      "duration_ms": 19.49,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 64.45,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"role_name\": \"编排与成绩人员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 70.78,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 61.71,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 55.1,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 5, \"username\": \"viewer\", \"display_name\": \"成绩查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 43.69,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 6, \"username\": \"outsider\", \"display_name\": \"外赛事查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "display_operator",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 48.67,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 7, \"username\": \"display\", \"display_name\": \"大屏操作员\", \"role\": \"display_operator\", \"role_name\": \"大屏操作员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 403,
+      "duration_ms": 13.13,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"赛事结构只能由管理员维护\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 19.34,
+      "response_preview": "{\"ok\": true, \"events\": [], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events/5/structure",
+      "status": 403,
+      "duration_ms": 7.25,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"账号未分配该赛事，请联系管理员\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/5/structure",
+      "status": 200,
+      "duration_ms": 18.04,
+      "response_preview": "{\"ok\": true, \"event\": {\"id\": 5, \"uuid\": \"0d2347ba-a1ff-42df-8239-e1114519c1bd\", \"name\": \"毽球验收自动演练-第1轮-e7aa8\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:19:04\"}, \"settings_lock\": {\"locked\": false, \"version\": 0}, \"groups\": [{\"id\": 1, \"event_id\": 5, \"code\": \"OPEN\", \"name\": \"公开组\", \"seq\": 1, \"categories\": [{\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"participants\": 0, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · "
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 32.3,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 14.3,
+      "response_preview": "{\"ok\": true, \"participation_id\": 2, \"team_id\": 2, \"rev\": 1, \"created\": {\"schools\": [2], \"athletes\": [4, 5, 6], \"teams\": [2]}, \"captain_id\": 4, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 24.09,
+      "response_preview": "{\"ok\": true, \"participation_id\": 3, \"team_id\": 3, \"rev\": 1, \"created\": {\"schools\": [3], \"athletes\": [7, 8, 9], \"teams\": [3]}, \"captain_id\": 7, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 24.55,
+      "response_preview": "{\"ok\": true, \"participation_id\": 4, \"team_id\": 4, \"rev\": 1, \"created\": {\"schools\": [4], \"athletes\": [10, 11, 12], \"teams\": [4]}, \"captain_id\": 10, \"profile_gaps\": []}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 7.78,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": [], \"replayed\": true}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 403,
+      "duration_ms": 14.12,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 400,
+      "duration_ms": 16.81,
+      "response_preview": "{\"ok\": false, \"code\": \"invalid_field\", \"message\": \"三人赛每队最多报名 6 人\", \"detail\": {\"fields\": {\"members\": \"队员人数不能超过 6 人\"}}, \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/participations",
+      "status": 200,
+      "duration_ms": 6.88,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 5, \"event_name\": \"毽球验收自动演练-第1轮-e7aa8\", \"registration_locked_reason\": \"\"}, \"participations\": [{\"id\": 1, \"category_id\": 1, \"team_id\": 1, \"athlete_id\": null, \"seed_no\": 1, \"status\": \"active\", \"note\": \"\", \"rev\": 1, \"deleted_at\": null, \"deleted_by\": null, \"delete_batch_id\": null, \"event_id\": 5, \"event_name_snapshot\": \"\", \"archived_at\": null, \"history_json\": \"{}\", \"subject\": \"验1A\", \"school_id\": 1, \"subject_id\": 1, \"school_name\": \"验收1号学校A\", \"school_short\": \"验1A\", \"display\": \"验1A\", \"kind\": \"team\", \"members\": [{\"id\": 1, \"name\": \"运动员R1A1\", \"gender\": \"male\", \"athlete_jersey\": \"\", \"jersey_no\": \"1\", \"is_captain\": 1}, {\"id\": 2, \"name\": \"运动员R1A2\", \"gender\": \"male\", \"athlete_jersey\": \"\", \"jersey"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/5/schools",
+      "status": 200,
+      "duration_ms": 16.99,
+      "response_preview": "{\"ok\": true, \"schools\": [{\"id\": 1, \"event_id\": 5, \"name\": \"验收1号学校A\", \"short_name\": \"验1A\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 2, \"event_id\": 5, \"name\": \"验收1号学校B\", \"short_name\": \"验1B\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 3, \"event_id\": 5, \"name\": \"验收1号学校C\", \"short_name\": \"验1C\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 4, \"event_id\": 5, \"name\": \"验收1号学校D\", \"short_name\": \"验1D\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}]}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw",
+      "status": 200,
+      "duration_ms": 7.09,
+      "response_preview": "{\"ok\": true, \"draw\": null, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收1号学校A\", \"display\": \"验1A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收1号学校B\", \"display\": \"验1B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收1号学校C\", \"display\": \"验1C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收1号学校D\", \"display\": \"验1D\"}], \"manual_result\": null, \"roster_hash\": \"f11d37b3dafbd315a75196cd9b8e9ee5790dada011623a90f31c94ad29a9e9cc\", \"history\": [], \"blocked_reason\": \"\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw",
+      "status": 200,
+      "duration_ms": 17.68,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"drawing\", \"rev\": 1, \"revealed\": 0, \"created_at\": \"2026-11-16 22:19:05\", \"confirmed_at\": null, \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收1号学校A\", \"display\": \"验1A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收1号学校B\", \"display\": \"验1B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收1号学校C\", \"display\": \"验1C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收1号学校D\", \"display\": \"验1D\"}], \"steps\": [], \"groups\": [{\"name\": \"A组\", \"capacity\": 2, \"members\": []}, {\"name\": \"B组\", \"capacity\": 2, \"members\": []}], \"created_by_name\": \"编排成绩员\", \"confirmed_by_name\": \"\", \"stale\": false}}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/confirm",
+      "status": 409,
+      "duration_ms": 15.58,
+      "response_preview": "{\"ok\": false, \"code\": \"draw_incomplete\", \"message\": \"请先揭晓全部学校，再确认抽签结果\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/complete",
+      "status": 200,
+      "duration_ms": 22.91,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"complete\", \"rev\": 2, \"revealed\": 4, \"created_at\": \"2026-11-16 22:19:05\", \"confirmed_at\": null, \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收1号学校A\", \"display\": \"验1A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收1号学校B\", \"display\": \"验1B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收1号学校C\", \"display\": \"验1C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收1号学校D\", \"display\": \"验1D\"}], \"steps\": [{\"participation_id\": 1, \"group\": 1, \"pot\": 1, \"number\": 1, \"display\": \"验1A\", \"school_name\": \"验收1号学校A\", \"seed_no\": 1}, {\"participation_id\": 2, \"group\": 0, \"pot\": 1, \"number\": 2, \"display\": \"验1B\", \"school_name\": \"验收1号学校B\", \"seed_no\": 2}, {\"participation_id\": 3, \"group\": 0, \"pot\": 2, \"number\": 3, \"display\": \"验"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw",
+      "status": 403,
+      "duration_ms": 3.68,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/confirm",
+      "status": 200,
+      "duration_ms": 11.89,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"confirmed\", \"rev\": 3, \"revealed\": 4, \"created_at\": \"2026-11-16 22:19:05\", \"confirmed_at\": \"2026-11-16 22:19:05\", \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收1号学校A\", \"display\": \"验1A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收1号学校B\", \"display\": \"验1B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收1号学校C\", \"display\": \"验1C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收1号学校D\", \"display\": \"验1D\"}], \"steps\": [{\"participation_id\": 1, \"group\": 1, \"pot\": 1, \"number\": 1, \"display\": \"验1A\", \"school_name\": \"验收1号学校A\", \"seed_no\": 1}, {\"participation_id\": 2, \"group\": 0, \"pot\": 1, \"number\": 2, \"display\": \"验1B\", \"school_name\": \"验收1号学校B\", \"seed_no\": 2}, {\"participation_id\": 3, \"group\": 0, \"pot\": 2, \"number\""
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw/notice.html",
+      "status": 200,
+      "duration_ms": 22.88,
+      "response_preview": "<2962 bytes>"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/schedule/stages",
+      "status": 200,
+      "duration_ms": 23.59,
+      "response_preview": "{\"ok\": true, \"stage_id\": 1, \"revision\": 1, \"message\": \"阶段草稿已保存，请核对并确认\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/preview",
+      "status": 200,
+      "duration_ms": 20.52,
+      "response_preview": "{\"ok\": true, \"graph\": {\"purpose\": \"group\", \"name\": \"小组赛\", \"matches\": [], \"awards\": [], \"byes\": [], \"groups\": [{\"name\": \"A组\", \"members\": [2, 3]}, {\"name\": \"B组\", \"members\": [1, 4]}]}, \"definition\": {\"purpose\": \"group\", \"name\": \"小组赛\", \"draw_id\": 1}, \"revision\": 1, \"definition_hash\": \"911e10c5248901e76bb81181ec33fa558327d0b3c5a401837df9f913928ae87e\", \"basis_hash\": \"86f2bd689d0d006d6f6cf5f4010cf5de657a6eafb2cbbe9691a47dc781faa693\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 200,
+      "duration_ms": 7.38,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 5, \"event_name\": \"毽球验收自动演练-第1轮-e7aa8\"}, \"plan\": null, \"manual_result\": null}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/confirm",
+      "status": 403,
+      "duration_ms": 13.88,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/confirm",
+      "status": 200,
+      "duration_ms": 21.55,
+      "response_preview": "{\"ok\": true, \"stage_id\": 1, \"revision\": 2, \"match_ids\": {}, \"message\": \"阶段已确认，正式场次已保存\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 200,
+      "duration_ms": 7.21,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 5, \"event_name\": \"毽球验收自动演练-第1轮-e7aa8\"}, \"plan\": {\"id\": 1, \"category_id\": 1, \"name\": \"项目赛程\", \"status\": \"draft\", \"version\": 1, \"params_json\": \"{\\\"managed_schedule\\\":1}\", \"locked_by\": null, \"locked_at\": null, \"created_at\": \"2026-11-16 22:19:05\", \"updated_at\": \"2026-11-16 22:19:05\", \"stages\": [{\"id\": 1, \"plan_id\": 1, \"seq\": 1, \"kind\": \"round_robin\", \"name\": \"小组赛\", \"params_json\": \"{\\\"schedule_meta\\\": {\\\"version\\\": 1, \\\"revision\\\": 2, \\\"state\\\": \\\"confirmed\\\", \\\"definition\\\": {\\\"purpose\\\": \\\"group\\\", \\\"name\\\": \\\"小组赛\\\", \\\"draw_id\\\": 1}, \\\"awards\\\": [], \\\"match_ids\\\": {}, \\\"confirmed_by\\\": 1, \\\"confirmed_at\\\": \\\"2026-11-16 22:19:05\\\", \\\"definition_hash\\\": \\\"911e10c5248901e76bb81181ec33fa"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/exports/schedule.csv?category_id=1",
+      "status": 403,
+      "duration_ms": 16.3,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色不能查看该部分\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/auto-schedule/preview",
+      "status": 200,
+      "duration_ms": 9.54,
+      "response_preview": "{\"ok\": true, \"preview_id\": \"gprS5-MLN6bnSRR2QRSMARo4dmvkrXjZMUPuhr06MQ4\", \"expires_in\": 600, \"complete\": true, \"status\": \"complete\", \"schedule\": [{\"id\": -2, \"code\": \"新增2\", \"stage\": \"小组赛\", \"home\": \"验收1号学校A\", \"away\": \"验收1号学校D\", \"venue_id\": 1, \"venue\": \"1号场地\", \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 09:30\", \"duration_minutes\": 30, \"rest_minutes\": 20, \"action\": \"新增\", \"protected\": false}, {\"id\": -1, \"code\": \"新增1\", \"stage\": \"小组赛\", \"home\": \"验收1号学校B\", \"away\": \"验收1号学校C\", \"venue_id\": 2, \"venue\": \"2号场地\", \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 09:30\", \"duration_minutes\": 30, \"rest_minutes\": 20, \"action\": \"新增\", \"protected\": false}], \"unplaced\": [], \"reason\": \"\", \"changed\": 2, \"new\": 2, \"kept\": 0, \"legacy_estimates\": 0, \"settings\": {\"stage_ids\": [1], \"duration_minutes\": 30, \"rest_minutes\": 20, \"mode\": \"fill\", \"windows\": [{\"venue_id\": 1, \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 "
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/auto-schedule/confirm",
+      "status": 200,
+      "duration_ms": 15.11,
+      "response_preview": "{\"ok\": true, \"match_ids\": [1, 2], \"new\": 2, \"changed\": 2, \"rules_updated\": 0, \"message\": \"已保存2场比赛安排\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches?category_id=1&offset=0&limit=100&with_sets=1&sort=round&stage_id=1",
+      "status": 200,
+      "duration_ms": 18.0,
+      "response_preview": "{\"ok\": true, \"matches\": [{\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验1B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验1C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\""
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/matches?category_id=1&offset=0&limit=100&with_sets=1&sort=round&stage_id=1",
+      "status": 200,
+      "duration_ms": 7.58,
+      "response_preview": "{\"ok\": true, \"matches\": [{\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验1B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验1C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\""
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/exports/schedule.csv?category_id=1",
+      "status": 200,
+      "duration_ms": 17.02,
+      "response_preview": "<369 bytes>"
+    },
+    {
+      "round": 1,
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 401,
+      "duration_ms": 13.59,
+      "response_preview": "{\"ok\": false, \"code\": \"unauthorized\", \"message\": \"请先登录\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/check-in",
+      "status": 404,
+      "duration_ms": 14.37,
+      "response_preview": "{\"ok\": false, \"code\": \"not_found\", \"message\": \"接口不存在：GET /api/check-in\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/2/claim",
+      "status": 200,
+      "duration_ms": 13.78,
+      "response_preview": "{\"ok\": true, \"message\": \"已领取\", \"recorder_id\": 4, \"recorder_name\": \"记录员乙\", \"recording_started\": false, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_revision\": 1, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · 15分，直接获胜，15分封顶；决胜局沿用\", \"rules_scope\": \"event\", \"event_rules_state\": \"unified\", \"rules_state\": \"frozen\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 200,
+      "duration_ms": 18.88,
+      "response_preview": "{\"ok\": true, \"message\": \"已领取\", \"recorder_id\": 3, \"recorder_name\": \"记录员甲\", \"recording_started\": false, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_revision\": 1, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · 15分，直接获胜，15分封顶；决胜局沿用\", \"rules_scope\": \"event\", \"event_rules_state\": \"unified\", \"rules_state\": \"frozen\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/2/start",
+      "status": 200,
+      "duration_ms": 10.69,
+      "response_preview": "{\"ok\": true, \"message\": \"已开始处理\", \"recorder_id\": 4, \"recorder_name\": \"记录员乙\", \"recording_started\": true, \"can_claim\": false, \"claim_block_reason\": \"该记录已被领取\", \"can_release\": false, \"release_block_reason\": \"已开始处理或已提交，不能取消领取\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/start",
+      "status": 200,
+      "duration_ms": 16.07,
+      "response_preview": "{\"ok\": true, \"message\": \"已开始处理\", \"recorder_id\": 3, \"recorder_name\": \"记录员甲\", \"recording_started\": true, \"can_claim\": false, \"claim_block_reason\": \"该记录已被领取\", \"can_release\": false, \"release_block_reason\": \"已开始处理或已提交，不能取消领取\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 409,
+      "duration_ms": 11.24,
+      "response_preview": "{\"ok\": false, \"code\": \"recording_owned\", \"message\": \"该场次已由其他记录员领取，请联系成绩人员转交\", \"outcome\": \"unknown\"}"
+    },
+    {
+      "round": 1,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 403,
+      "duration_ms": 13.28,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 18.16,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验1B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验1C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 403,
+      "duration_ms": 6.75,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"请先领取记录任务；其他记录员的任务需由成绩人员转交\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 7.09,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验1B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验1C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 422,
+      "duration_ms": 16.87,
+      "response_preview": "{\"ok\": false, \"code\": \"invalid_package\", \"message\": \"提交数据未通过校验，请核对后重试\", \"detail\": {\"errors\": [\"第1局比分不合法或超过分数上限\", \"正常完成的比赛必须有一方赢得2局\", \"事件 30：第1局已结束或上一局尚未结束，不能记分\", \"提交局分与得分过程回放结果不一致，或缺少对应局分/过程\"]}, \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 7.07,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验1B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验1C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 7.01,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验1B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验1C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 200,
+      "duration_ms": 13.92,
+      "response_preview": "{\"ok\": true, \"submission_id\": 1, \"duplicate\": false, \"message\": \"成绩已提交并确认\", \"affected\": [], \"reset_match_created\": false, \"stale_pools\": [], \"placements\": {\"updated\": 0, \"invalidated\": [], \"conflicts\": []}, \"receipt\": {\"uid\": \"submit-e6525143bf68474290\", \"kind\": \"match\", \"subject_id\": 1, \"payload_hash\": \"55568c3639586e537c345d9dd06f3e0d46a52f6a6406139558528d2e1036983a\", \"applied_version\": 1, \"status\": \"confirmed\", \"submission_id\": 1}, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"finished\", \"status_name\": \"已确认\", \"result_status\": \"normal\", \"result_status_name\": \"正常完成\", \"result_version\": 1, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", "
+    },
+    {
+      "round": 1,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 200,
+      "duration_ms": 19.49,
+      "response_preview": "{\"ok\": true, \"duplicate\": true, \"submission_id\": 1, \"status\": \"confirmed\", \"message\": \"该提交已接收，未重复保存\", \"receipt\": {\"uid\": \"submit-e6525143bf68474290\", \"kind\": \"match\", \"subject_id\": 1, \"payload_hash\": \"55568c3639586e537c345d9dd06f3e0d46a52f6a6406139558528d2e1036983a\", \"applied_version\": 1, \"submission_id\": 1, \"status\": \"confirmed\"}}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/1/submissions",
+      "status": 200,
+      "duration_ms": 6.98,
+      "response_preview": "{\"ok\": true, \"submissions\": [{\"id\": 1, \"uid\": \"submit-e6525143bf68474290\", \"kind\": \"match\", \"match_id\": 1, \"individual_result_id\": null, \"device\": \"acceptance-runner\", \"base_version\": 0, \"plan_version\": 1, \"payload_hash\": \"55568c3639586e537c345d9dd06f3e0d46a52f6a6406139558528d2e1036983a\", \"home_participation\": 2, \"away_participation\": 3, \"status\": \"confirmed\", \"message\": \"\", \"user_id\": 3, \"received_at\": \"2026-11-16 22:19:06\", \"user_name\": \"记录员甲\"}]}"
+    },
+    {
+      "round": 1,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/pools/1/standings",
+      "status": 200,
+      "duration_ms": 7.64,
+      "response_preview": "{\"ok\": true, \"rows\": [{\"participation_id\": 2, \"label\": \"验1B\", \"played\": 1, \"wins\": 1, \"losses\": 0, \"forfeits\": 0, \"points\": 2, \"sets_won\": 2, \"sets_lost\": 1, \"points_won\": 42, \"points_lost\": 34, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"2\", 2, 1], \"z_value\": [\"num\", \"21/17\", 42, 34], \"status\": \"ok\", \"tie_set\": \"\", \"rank_from\": null, \"rank_to\": null, \"by_lot\": false, \"position\": 1, \"rank\": 1, \"c_text\": \"2/1\", \"z_text\": \"42/34\", \"c_number\": 2.0, \"z_number\": 1.2352941176470589, \"ratio_note\": \"\", \"pool_rank\": 1, \"project_rank\": 1, \"project_rank_text\": \"第1名\"}, {\"participation_id\": 3, \"label\": \"验1C\", \"played\": 1, \"wins\": 0, \"losses\": 1, \"forfeits\": 0, \"points\": 1, \"sets_won\": 1, \"sets_lost\": 2, \"points_won\": 34, \"points_lost\": 42, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"1/2\", 1, 2], \"z_value\": [\"num\", \"17/21\", 34, 42], \"status\": \"ok\", \"tie_"
+    },
+    {
+      "round": 1,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/pools/1/confirm",
+      "status": 200,
+      "duration_ms": 23.67,
+      "response_preview": "{\"ok\": true, \"message\": \"已确认 2 个名次\", \"affected\": [], \"placements\": {\"updated\": 0, \"invalidated\": [], \"conflicts\": []}, \"manual_review\": [], \"standings\": {\"rows\": [{\"participation_id\": 2, \"label\": \"验1B\", \"played\": 1, \"wins\": 1, \"losses\": 0, \"forfeits\": 0, \"points\": 2, \"sets_won\": 2, \"sets_lost\": 1, \"points_won\": 42, \"points_lost\": 34, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"2\", 2, 1], \"z_value\": [\"num\", \"21/17\", 42, 34], \"status\": \"ok\", \"tie_set\": \"\", \"rank_from\": null, \"rank_to\": null, \"by_lot\": false, \"position\": 1, \"rank\": 1, \"c_text\": \"2/1\", \"z_text\": \"42/34\", \"c_number\": 2.0, \"z_number\": 1.2352941176470589, \"ratio_note\": \"\", \"pool_rank\": 1, \"project_rank\": 1, \"project_rank_text\": \"第1名\"}, {\"participation_id\": 3, \"label\": \"验1C\", \"played\": 1, \"wins\": 0, \"losses\": 1, \"forfeits\": 0, \"points\": 1, \"sets_won\": 1, \"sets_lost\": 2, \"points_won\": 34, \"points_lost\": 42"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 50.85,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"role_name\": \"赛事管理员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": [\"registration.delete\"]}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 28.59,
+      "response_preview": "{\"ok\": true, \"events\": [{\"id\": 1, \"uuid\": \"7d0c0085-03c7-4290-ad63-9bdecb4aac55\", \"name\": \"2026年毽球比赛验收测试赛\", \"start_date\": \"\", \"end_date\": \"\", \"location\": \"\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:09:07\", \"categories\": 4, \"schools\": 0, \"finished_matches\": 0}, {\"id\": 2, \"uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"name\": \"毽球验收自动演练-第1轮-57b48\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:08\", \"categories\": 4, \"schools\": 5, \"finished_matches\": 0}, {\"id\": 3, \"uuid\": \"bb861661-87b3-4742-b04c-5203d1e45a5c\", \"name\": \"毽球验收自动演练-第2轮-55747\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-1"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/events/full",
+      "status": 200,
+      "duration_ms": 154.0,
+      "response_preview": "{\"ok\": true, \"event_id\": 6, \"event_uuid\": \"a0c0428d-2b8d-4fcd-8553-1d323c9d7915\", \"group_id\": 1, \"category_id\": 1}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 15.66,
+      "response_preview": "{\"ok\": true, \"users\": [{\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"active\": 1, \"created_at\": \"2026-11-16 22:06:04\", \"role_name\": \"赛事管理员\", \"event_ids\": null, \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"编排与成绩人员\", \"event_ids\": [2, 3, 4, 5], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3, 4, 5], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3, 4, 5], \"snapsh"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/2",
+      "status": 200,
+      "duration_ms": 20.44,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/3",
+      "status": 200,
+      "duration_ms": 19.95,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/4",
+      "status": 200,
+      "duration_ms": 19.6,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/5",
+      "status": 200,
+      "duration_ms": 9.99,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/6",
+      "status": 200,
+      "duration_ms": 9.23,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/7",
+      "status": 200,
+      "duration_ms": 19.1,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 53.34,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"role_name\": \"编排与成绩人员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 54.17,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 43.06,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 48.43,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 5, \"username\": \"viewer\", \"display_name\": \"成绩查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 52.78,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 6, \"username\": \"outsider\", \"display_name\": \"外赛事查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "display_operator",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 42.86,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 7, \"username\": \"display\", \"display_name\": \"大屏操作员\", \"role\": \"display_operator\", \"role_name\": \"大屏操作员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 403,
+      "duration_ms": 13.37,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"赛事结构只能由管理员维护\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 20.51,
+      "response_preview": "{\"ok\": true, \"events\": [], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events/6/structure",
+      "status": 403,
+      "duration_ms": 6.28,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"账号未分配该赛事，请联系管理员\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/6/structure",
+      "status": 200,
+      "duration_ms": 18.23,
+      "response_preview": "{\"ok\": true, \"event\": {\"id\": 6, \"uuid\": \"a0c0428d-2b8d-4fcd-8553-1d323c9d7915\", \"name\": \"毽球验收自动演练-第2轮-b9683\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:19:06\"}, \"settings_lock\": {\"locked\": false, \"version\": 0}, \"groups\": [{\"id\": 1, \"event_id\": 6, \"code\": \"OPEN\", \"name\": \"公开组\", \"seq\": 1, \"categories\": [{\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"participants\": 0, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · "
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 29.47,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 14.87,
+      "response_preview": "{\"ok\": true, \"participation_id\": 2, \"team_id\": 2, \"rev\": 1, \"created\": {\"schools\": [2], \"athletes\": [4, 5, 6], \"teams\": [2]}, \"captain_id\": 4, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 23.25,
+      "response_preview": "{\"ok\": true, \"participation_id\": 3, \"team_id\": 3, \"rev\": 1, \"created\": {\"schools\": [3], \"athletes\": [7, 8, 9], \"teams\": [3]}, \"captain_id\": 7, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 13.67,
+      "response_preview": "{\"ok\": true, \"participation_id\": 4, \"team_id\": 4, \"rev\": 1, \"created\": {\"schools\": [4], \"athletes\": [10, 11, 12], \"teams\": [4]}, \"captain_id\": 10, \"profile_gaps\": []}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 6.73,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": [], \"replayed\": true}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 403,
+      "duration_ms": 3.88,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 400,
+      "duration_ms": 16.76,
+      "response_preview": "{\"ok\": false, \"code\": \"invalid_field\", \"message\": \"三人赛每队最多报名 6 人\", \"detail\": {\"fields\": {\"members\": \"队员人数不能超过 6 人\"}}, \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/participations",
+      "status": 200,
+      "duration_ms": 16.21,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 6, \"event_name\": \"毽球验收自动演练-第2轮-b9683\", \"registration_locked_reason\": \"\"}, \"participations\": [{\"id\": 1, \"category_id\": 1, \"team_id\": 1, \"athlete_id\": null, \"seed_no\": 1, \"status\": \"active\", \"note\": \"\", \"rev\": 1, \"deleted_at\": null, \"deleted_by\": null, \"delete_batch_id\": null, \"event_id\": 6, \"event_name_snapshot\": \"\", \"archived_at\": null, \"history_json\": \"{}\", \"subject\": \"验2A\", \"school_id\": 1, \"subject_id\": 1, \"school_name\": \"验收2号学校A\", \"school_short\": \"验2A\", \"display\": \"验2A\", \"kind\": \"team\", \"members\": [{\"id\": 1, \"name\": \"运动员R2A1\", \"gender\": \"male\", \"athlete_jersey\": \"\", \"jersey_no\": \"1\", \"is_captain\": 1}, {\"id\": 2, \"name\": \"运动员R2A2\", \"gender\": \"male\", \"athlete_jersey\": \"\", \"jersey"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/6/schools",
+      "status": 200,
+      "duration_ms": 6.51,
+      "response_preview": "{\"ok\": true, \"schools\": [{\"id\": 1, \"event_id\": 6, \"name\": \"验收2号学校A\", \"short_name\": \"验2A\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 2, \"event_id\": 6, \"name\": \"验收2号学校B\", \"short_name\": \"验2B\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 3, \"event_id\": 6, \"name\": \"验收2号学校C\", \"short_name\": \"验2C\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 4, \"event_id\": 6, \"name\": \"验收2号学校D\", \"short_name\": \"验2D\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}]}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw",
+      "status": 200,
+      "duration_ms": 6.64,
+      "response_preview": "{\"ok\": true, \"draw\": null, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收2号学校A\", \"display\": \"验2A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收2号学校B\", \"display\": \"验2B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收2号学校C\", \"display\": \"验2C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收2号学校D\", \"display\": \"验2D\"}], \"manual_result\": null, \"roster_hash\": \"ef0539625563951f59ed4f16723aad212047600dc4bf6cab812b51ed84a7058c\", \"history\": [], \"blocked_reason\": \"\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw",
+      "status": 200,
+      "duration_ms": 21.03,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"drawing\", \"rev\": 1, \"revealed\": 0, \"created_at\": \"2026-11-16 22:19:07\", \"confirmed_at\": null, \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收2号学校A\", \"display\": \"验2A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收2号学校B\", \"display\": \"验2B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收2号学校C\", \"display\": \"验2C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收2号学校D\", \"display\": \"验2D\"}], \"steps\": [], \"groups\": [{\"name\": \"A组\", \"capacity\": 2, \"members\": []}, {\"name\": \"B组\", \"capacity\": 2, \"members\": []}], \"created_by_name\": \"编排成绩员\", \"confirmed_by_name\": \"\", \"stale\": false}}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/confirm",
+      "status": 409,
+      "duration_ms": 8.69,
+      "response_preview": "{\"ok\": false, \"code\": \"draw_incomplete\", \"message\": \"请先揭晓全部学校，再确认抽签结果\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/complete",
+      "status": 200,
+      "duration_ms": 12.35,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"complete\", \"rev\": 2, \"revealed\": 4, \"created_at\": \"2026-11-16 22:19:07\", \"confirmed_at\": null, \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收2号学校A\", \"display\": \"验2A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收2号学校B\", \"display\": \"验2B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收2号学校C\", \"display\": \"验2C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收2号学校D\", \"display\": \"验2D\"}], \"steps\": [{\"participation_id\": 2, \"group\": 1, \"pot\": 1, \"number\": 1, \"display\": \"验2B\", \"school_name\": \"验收2号学校B\", \"seed_no\": 2}, {\"participation_id\": 1, \"group\": 0, \"pot\": 1, \"number\": 2, \"display\": \"验2A\", \"school_name\": \"验收2号学校A\", \"seed_no\": 1}, {\"participation_id\": 4, \"group\": 1, \"pot\": 2, \"number\": 3, \"display\": \"验"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw",
+      "status": 403,
+      "duration_ms": 3.83,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/confirm",
+      "status": 200,
+      "duration_ms": 11.79,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"confirmed\", \"rev\": 3, \"revealed\": 4, \"created_at\": \"2026-11-16 22:19:07\", \"confirmed_at\": \"2026-11-16 22:19:07\", \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收2号学校A\", \"display\": \"验2A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收2号学校B\", \"display\": \"验2B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收2号学校C\", \"display\": \"验2C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收2号学校D\", \"display\": \"验2D\"}], \"steps\": [{\"participation_id\": 2, \"group\": 1, \"pot\": 1, \"number\": 1, \"display\": \"验2B\", \"school_name\": \"验收2号学校B\", \"seed_no\": 2}, {\"participation_id\": 1, \"group\": 0, \"pot\": 1, \"number\": 2, \"display\": \"验2A\", \"school_name\": \"验收2号学校A\", \"seed_no\": 1}, {\"participation_id\": 4, \"group\": 1, \"pot\": 2, \"number\""
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw/notice.html",
+      "status": 200,
+      "duration_ms": 7.24,
+      "response_preview": "<2962 bytes>"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/schedule/stages",
+      "status": 200,
+      "duration_ms": 16.75,
+      "response_preview": "{\"ok\": true, \"stage_id\": 1, \"revision\": 1, \"message\": \"阶段草稿已保存，请核对并确认\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/preview",
+      "status": 200,
+      "duration_ms": 22.79,
+      "response_preview": "{\"ok\": true, \"graph\": {\"purpose\": \"group\", \"name\": \"小组赛\", \"matches\": [], \"awards\": [], \"byes\": [], \"groups\": [{\"name\": \"A组\", \"members\": [1, 3]}, {\"name\": \"B组\", \"members\": [2, 4]}]}, \"definition\": {\"purpose\": \"group\", \"name\": \"小组赛\", \"draw_id\": 1}, \"revision\": 1, \"definition_hash\": \"911e10c5248901e76bb81181ec33fa558327d0b3c5a401837df9f913928ae87e\", \"basis_hash\": \"9f996aca3889763329b7c374d3bea045f275d49aad88e3b740d63f37eca181f9\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 200,
+      "duration_ms": 16.32,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 6, \"event_name\": \"毽球验收自动演练-第2轮-b9683\"}, \"plan\": null, \"manual_result\": null}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/confirm",
+      "status": 403,
+      "duration_ms": 12.83,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/confirm",
+      "status": 200,
+      "duration_ms": 12.55,
+      "response_preview": "{\"ok\": true, \"stage_id\": 1, \"revision\": 2, \"match_ids\": {}, \"message\": \"阶段已确认，正式场次已保存\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 200,
+      "duration_ms": 16.82,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 6, \"event_name\": \"毽球验收自动演练-第2轮-b9683\"}, \"plan\": {\"id\": 1, \"category_id\": 1, \"name\": \"项目赛程\", \"status\": \"draft\", \"version\": 1, \"params_json\": \"{\\\"managed_schedule\\\":1}\", \"locked_by\": null, \"locked_at\": null, \"created_at\": \"2026-11-16 22:19:07\", \"updated_at\": \"2026-11-16 22:19:07\", \"stages\": [{\"id\": 1, \"plan_id\": 1, \"seq\": 1, \"kind\": \"round_robin\", \"name\": \"小组赛\", \"params_json\": \"{\\\"schedule_meta\\\": {\\\"version\\\": 1, \\\"revision\\\": 2, \\\"state\\\": \\\"confirmed\\\", \\\"definition\\\": {\\\"purpose\\\": \\\"group\\\", \\\"name\\\": \\\"小组赛\\\", \\\"draw_id\\\": 1}, \\\"awards\\\": [], \\\"match_ids\\\": {}, \\\"confirmed_by\\\": 1, \\\"confirmed_at\\\": \\\"2026-11-16 22:19:07\\\", \\\"definition_hash\\\": \\\"911e10c5248901e76bb81181ec33fa"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/exports/schedule.csv?category_id=1",
+      "status": 403,
+      "duration_ms": 6.57,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色不能查看该部分\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/auto-schedule/preview",
+      "status": 200,
+      "duration_ms": 17.37,
+      "response_preview": "{\"ok\": true, \"preview_id\": \"gPS-6DiC7QjrlvgvK50AW2gPhl9JyhGW2Ems-c2KJww\", \"expires_in\": 600, \"complete\": true, \"status\": \"complete\", \"schedule\": [{\"id\": -2, \"code\": \"新增2\", \"stage\": \"小组赛\", \"home\": \"验收2号学校B\", \"away\": \"验收2号学校D\", \"venue_id\": 1, \"venue\": \"1号场地\", \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 09:30\", \"duration_minutes\": 30, \"rest_minutes\": 20, \"action\": \"新增\", \"protected\": false}, {\"id\": -1, \"code\": \"新增1\", \"stage\": \"小组赛\", \"home\": \"验收2号学校A\", \"away\": \"验收2号学校C\", \"venue_id\": 2, \"venue\": \"2号场地\", \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 09:30\", \"duration_minutes\": 30, \"rest_minutes\": 20, \"action\": \"新增\", \"protected\": false}], \"unplaced\": [], \"reason\": \"\", \"changed\": 2, \"new\": 2, \"kept\": 0, \"legacy_estimates\": 0, \"settings\": {\"stage_ids\": [1], \"duration_minutes\": 30, \"rest_minutes\": 20, \"mode\": \"fill\", \"windows\": [{\"venue_id\": 1, \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 "
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/auto-schedule/confirm",
+      "status": 200,
+      "duration_ms": 12.72,
+      "response_preview": "{\"ok\": true, \"match_ids\": [1, 2], \"new\": 2, \"changed\": 2, \"rules_updated\": 0, \"message\": \"已保存2场比赛安排\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches?category_id=1&offset=0&limit=100&with_sets=1&sort=round&stage_id=1",
+      "status": 200,
+      "duration_ms": 7.12,
+      "response_preview": "{\"ok\": true, \"matches\": [{\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 1, \"label\": \"验2A\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验2C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\""
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/matches?category_id=1&offset=0&limit=100&with_sets=1&sort=round&stage_id=1",
+      "status": 200,
+      "duration_ms": 7.97,
+      "response_preview": "{\"ok\": true, \"matches\": [{\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 1, \"label\": \"验2A\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验2C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\""
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/exports/schedule.csv?category_id=1",
+      "status": 200,
+      "duration_ms": 16.59,
+      "response_preview": "<369 bytes>"
+    },
+    {
+      "round": 2,
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 401,
+      "duration_ms": 3.59,
+      "response_preview": "{\"ok\": false, \"code\": \"unauthorized\", \"message\": \"请先登录\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/check-in",
+      "status": 404,
+      "duration_ms": 3.96,
+      "response_preview": "{\"ok\": false, \"code\": \"not_found\", \"message\": \"接口不存在：GET /api/check-in\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/2/claim",
+      "status": 200,
+      "duration_ms": 11.16,
+      "response_preview": "{\"ok\": true, \"message\": \"已领取\", \"recorder_id\": 4, \"recorder_name\": \"记录员乙\", \"recording_started\": false, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_revision\": 1, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · 15分，直接获胜，15分封顶；决胜局沿用\", \"rules_scope\": \"event\", \"event_rules_state\": \"unified\", \"rules_state\": \"frozen\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 200,
+      "duration_ms": 18.7,
+      "response_preview": "{\"ok\": true, \"message\": \"已领取\", \"recorder_id\": 3, \"recorder_name\": \"记录员甲\", \"recording_started\": false, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_revision\": 1, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · 15分，直接获胜，15分封顶；决胜局沿用\", \"rules_scope\": \"event\", \"event_rules_state\": \"unified\", \"rules_state\": \"frozen\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/start",
+      "status": 200,
+      "duration_ms": 10.05,
+      "response_preview": "{\"ok\": true, \"message\": \"已开始处理\", \"recorder_id\": 3, \"recorder_name\": \"记录员甲\", \"recording_started\": true, \"can_claim\": false, \"claim_block_reason\": \"该记录已被领取\", \"can_release\": false, \"release_block_reason\": \"已开始处理或已提交，不能取消领取\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/2/start",
+      "status": 200,
+      "duration_ms": 23.49,
+      "response_preview": "{\"ok\": true, \"message\": \"已开始处理\", \"recorder_id\": 4, \"recorder_name\": \"记录员乙\", \"recording_started\": true, \"can_claim\": false, \"claim_block_reason\": \"该记录已被领取\", \"can_release\": false, \"release_block_reason\": \"已开始处理或已提交，不能取消领取\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 409,
+      "duration_ms": 13.55,
+      "response_preview": "{\"ok\": false, \"code\": \"recording_owned\", \"message\": \"该场次已由其他记录员领取，请联系成绩人员转交\", \"outcome\": \"unknown\"}"
+    },
+    {
+      "round": 2,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 403,
+      "duration_ms": 4.8,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 8.32,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 1, \"label\": \"验2A\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验2C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 403,
+      "duration_ms": 15.59,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"请先领取记录任务；其他记录员的任务需由成绩人员转交\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 6.86,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 1, \"label\": \"验2A\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验2C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 422,
+      "duration_ms": 7.57,
+      "response_preview": "{\"ok\": false, \"code\": \"invalid_package\", \"message\": \"提交数据未通过校验，请核对后重试\", \"detail\": {\"errors\": [\"第1局比分不合法或超过分数上限\", \"正常完成的比赛必须有一方赢得2局\", \"事件 30：第1局已结束或上一局尚未结束，不能记分\", \"提交局分与得分过程回放结果不一致，或缺少对应局分/过程\"]}, \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 6.79,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 1, \"label\": \"验2A\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验2C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 16.94,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 1, \"label\": \"验2A\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 3, \"label\": \"验2C\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 200,
+      "duration_ms": 16.4,
+      "response_preview": "{\"ok\": true, \"submission_id\": 1, \"duplicate\": false, \"message\": \"成绩已提交并确认\", \"affected\": [], \"reset_match_created\": false, \"stale_pools\": [], \"placements\": {\"updated\": 0, \"invalidated\": [], \"conflicts\": []}, \"receipt\": {\"uid\": \"submit-94d3e9559be2438aa4\", \"kind\": \"match\", \"subject_id\": 1, \"payload_hash\": \"a56d9e8fcc784352a7d317a11cdfec58eccd5ccbae2714e7dae1adab73e225e3\", \"applied_version\": 1, \"status\": \"confirmed\", \"submission_id\": 1}, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"finished\", \"status_name\": \"已确认\", \"result_status\": \"normal\", \"result_status_name\": \"正常完成\", \"result_version\": 1, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", "
+    },
+    {
+      "round": 2,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 200,
+      "duration_ms": 23.56,
+      "response_preview": "{\"ok\": true, \"duplicate\": true, \"submission_id\": 1, \"status\": \"confirmed\", \"message\": \"该提交已接收，未重复保存\", \"receipt\": {\"uid\": \"submit-94d3e9559be2438aa4\", \"kind\": \"match\", \"subject_id\": 1, \"payload_hash\": \"a56d9e8fcc784352a7d317a11cdfec58eccd5ccbae2714e7dae1adab73e225e3\", \"applied_version\": 1, \"submission_id\": 1, \"status\": \"confirmed\"}}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/1/submissions",
+      "status": 200,
+      "duration_ms": 16.15,
+      "response_preview": "{\"ok\": true, \"submissions\": [{\"id\": 1, \"uid\": \"submit-94d3e9559be2438aa4\", \"kind\": \"match\", \"match_id\": 1, \"individual_result_id\": null, \"device\": \"acceptance-runner\", \"base_version\": 0, \"plan_version\": 1, \"payload_hash\": \"a56d9e8fcc784352a7d317a11cdfec58eccd5ccbae2714e7dae1adab73e225e3\", \"home_participation\": 1, \"away_participation\": 3, \"status\": \"confirmed\", \"message\": \"\", \"user_id\": 3, \"received_at\": \"2026-11-16 22:19:07\", \"user_name\": \"记录员甲\"}]}"
+    },
+    {
+      "round": 2,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/pools/1/standings",
+      "status": 200,
+      "duration_ms": 17.86,
+      "response_preview": "{\"ok\": true, \"rows\": [{\"participation_id\": 1, \"label\": \"验2A\", \"played\": 1, \"wins\": 1, \"losses\": 0, \"forfeits\": 0, \"points\": 2, \"sets_won\": 2, \"sets_lost\": 1, \"points_won\": 42, \"points_lost\": 34, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"2\", 2, 1], \"z_value\": [\"num\", \"21/17\", 42, 34], \"status\": \"ok\", \"tie_set\": \"\", \"rank_from\": null, \"rank_to\": null, \"by_lot\": false, \"position\": 1, \"rank\": 1, \"c_text\": \"2/1\", \"z_text\": \"42/34\", \"c_number\": 2.0, \"z_number\": 1.2352941176470589, \"ratio_note\": \"\", \"pool_rank\": 1, \"project_rank\": 1, \"project_rank_text\": \"第1名\"}, {\"participation_id\": 3, \"label\": \"验2C\", \"played\": 1, \"wins\": 0, \"losses\": 1, \"forfeits\": 0, \"points\": 1, \"sets_won\": 1, \"sets_lost\": 2, \"points_won\": 34, \"points_lost\": 42, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"1/2\", 1, 2], \"z_value\": [\"num\", \"17/21\", 34, 42], \"status\": \"ok\", \"tie_"
+    },
+    {
+      "round": 2,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/pools/1/confirm",
+      "status": 200,
+      "duration_ms": 23.86,
+      "response_preview": "{\"ok\": true, \"message\": \"已确认 2 个名次\", \"affected\": [], \"placements\": {\"updated\": 0, \"invalidated\": [], \"conflicts\": []}, \"manual_review\": [], \"standings\": {\"rows\": [{\"participation_id\": 1, \"label\": \"验2A\", \"played\": 1, \"wins\": 1, \"losses\": 0, \"forfeits\": 0, \"points\": 2, \"sets_won\": 2, \"sets_lost\": 1, \"points_won\": 42, \"points_lost\": 34, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"2\", 2, 1], \"z_value\": [\"num\", \"21/17\", 42, 34], \"status\": \"ok\", \"tie_set\": \"\", \"rank_from\": null, \"rank_to\": null, \"by_lot\": false, \"position\": 1, \"rank\": 1, \"c_text\": \"2/1\", \"z_text\": \"42/34\", \"c_number\": 2.0, \"z_number\": 1.2352941176470589, \"ratio_note\": \"\", \"pool_rank\": 1, \"project_rank\": 1, \"project_rank_text\": \"第1名\"}, {\"participation_id\": 3, \"label\": \"验2C\", \"played\": 1, \"wins\": 0, \"losses\": 1, \"forfeits\": 0, \"points\": 1, \"sets_won\": 1, \"sets_lost\": 2, \"points_won\": 34, \"points_lost\": 42"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 67.23,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"role_name\": \"赛事管理员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": [\"registration.delete\"]}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 21.15,
+      "response_preview": "{\"ok\": true, \"events\": [{\"id\": 1, \"uuid\": \"7d0c0085-03c7-4290-ad63-9bdecb4aac55\", \"name\": \"2026年毽球比赛验收测试赛\", \"start_date\": \"\", \"end_date\": \"\", \"location\": \"\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:09:07\", \"categories\": 4, \"schools\": 0, \"finished_matches\": 0}, {\"id\": 2, \"uuid\": \"3abc9b0f-ae8d-4553-b5a7-0c4f13218034\", \"name\": \"毽球验收自动演练-第1轮-57b48\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:17:08\", \"categories\": 4, \"schools\": 5, \"finished_matches\": 0}, {\"id\": 3, \"uuid\": \"bb861661-87b3-4742-b04c-5203d1e45a5c\", \"name\": \"毽球验收自动演练-第2轮-55747\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-1"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/events/full",
+      "status": 200,
+      "duration_ms": 167.72,
+      "response_preview": "{\"ok\": true, \"event_id\": 7, \"event_uuid\": \"94653348-8f70-487d-bc6d-bc04f6bfeb2c\", \"group_id\": 1, \"category_id\": 1}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/users",
+      "status": 200,
+      "duration_ms": 4.69,
+      "response_preview": "{\"ok\": true, \"users\": [{\"id\": 1, \"username\": \"admin\", \"display_name\": \"赛事管理员\", \"role\": \"admin\", \"active\": 1, \"created_at\": \"2026-11-16 22:06:04\", \"role_name\": \"赛事管理员\", \"event_ids\": null, \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"编排与成绩人员\", \"event_ids\": [2, 3, 4, 5, 6], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3, 4, 5, 6], \"snapshot_sync_pending\": 0, \"snapshot_sync_error\": \"\"}, {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"active\": 1, \"created_at\": \"2026-11-16 22:17:08\", \"role_name\": \"场地记录员\", \"event_ids\": [2, 3, 4, 5, 6]"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/2",
+      "status": 200,
+      "duration_ms": 8.63,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/3",
+      "status": 200,
+      "duration_ms": 17.13,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/4",
+      "status": 200,
+      "duration_ms": 8.68,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/5",
+      "status": 200,
+      "duration_ms": 9.93,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/6",
+      "status": 200,
+      "duration_ms": 8.8,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "PUT",
+      "path": "/api/users/7",
+      "status": 200,
+      "duration_ms": 18.12,
+      "response_preview": "{\"ok\": true, \"message\": \"已更新\", \"snapshot_sync_pending\": false}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 57.95,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 2, \"username\": \"organizer\", \"display_name\": \"编排成绩员\", \"role\": \"organizer\", \"role_name\": \"编排与成绩人员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 53.74,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 3, \"username\": \"recorder1\", \"display_name\": \"记录员甲\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 54.71,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 4, \"username\": \"recorder2\", \"display_name\": \"记录员乙\", \"role\": \"recorder\", \"role_name\": \"场地记录员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 48.92,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 5, \"username\": \"viewer\", \"display_name\": \"成绩查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 56.47,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 6, \"username\": \"outsider\", \"display_name\": \"外赛事查看员\", \"role\": \"viewer\", \"role_name\": \"成绩查看者\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "display_operator",
+      "method": "POST",
+      "path": "/api/login",
+      "status": 200,
+      "duration_ms": 60.02,
+      "response_preview": "{\"ok\": true, \"user\": {\"id\": 7, \"username\": \"display\", \"display_name\": \"大屏操作员\", \"role\": \"display_operator\", \"role_name\": \"大屏操作员\"}, \"roles\": {\"admin\": \"赛事管理员\", \"organizer\": \"编排与成绩人员\", \"recorder\": \"场地记录员\", \"viewer\": \"成绩查看者\", \"display_operator\": \"大屏操作员\"}, \"capabilities\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 403,
+      "duration_ms": 4.96,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"赛事结构只能由管理员维护\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 200,
+      "duration_ms": 25.71,
+      "response_preview": "{\"ok\": true, \"events\": [], \"deployment_id\": \"943dc0f6-df7c-4eb3-b334-aaa2ffe4ef0f\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/events/7/structure",
+      "status": 403,
+      "duration_ms": 17.19,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"账号未分配该赛事，请联系管理员\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/7/structure",
+      "status": 200,
+      "duration_ms": 17.44,
+      "response_preview": "{\"ok\": true, \"event\": {\"id\": 7, \"uuid\": \"94653348-8f70-487d-bc6d-bc04f6bfeb2c\", \"name\": \"毽球验收自动演练-第3轮-8e6a7\", \"start_date\": \"2026-11-17\", \"end_date\": \"2026-11-17\", \"location\": \"隔离验收馆\", \"status\": \"draft\", \"team_rules_json\": null, \"team_rules_revision\": 1, \"team_rules_state\": \"unified\", \"team_points_multiplier\": 2, \"created_at\": \"2026-11-16 22:19:07\"}, \"settings_lock\": {\"locked\": false, \"version\": 0}, \"groups\": [{\"id\": 1, \"event_id\": 7, \"code\": \"OPEN\", \"name\": \"公开组\", \"seq\": 1, \"categories\": [{\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"participants\": 0, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · "
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 25.14,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 22.12,
+      "response_preview": "{\"ok\": true, \"participation_id\": 2, \"team_id\": 2, \"rev\": 1, \"created\": {\"schools\": [2], \"athletes\": [4, 5, 6], \"teams\": [2]}, \"captain_id\": 4, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 21.51,
+      "response_preview": "{\"ok\": true, \"participation_id\": 3, \"team_id\": 3, \"rev\": 1, \"created\": {\"schools\": [3], \"athletes\": [7, 8, 9], \"teams\": [3]}, \"captain_id\": 7, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 22.44,
+      "response_preview": "{\"ok\": true, \"participation_id\": 4, \"team_id\": 4, \"rev\": 1, \"created\": {\"schools\": [4], \"athletes\": [10, 11, 12], \"teams\": [4]}, \"captain_id\": 10, \"profile_gaps\": []}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 200,
+      "duration_ms": 16.92,
+      "response_preview": "{\"ok\": true, \"participation_id\": 1, \"team_id\": 1, \"rev\": 1, \"created\": {\"schools\": [1], \"athletes\": [1, 2, 3], \"teams\": [1]}, \"captain_id\": 1, \"profile_gaps\": [], \"replayed\": true}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 403,
+      "duration_ms": 13.66,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/enrollments",
+      "status": 400,
+      "duration_ms": 18.06,
+      "response_preview": "{\"ok\": false, \"code\": \"invalid_field\", \"message\": \"三人赛每队最多报名 6 人\", \"detail\": {\"fields\": {\"members\": \"队员人数不能超过 6 人\"}}, \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/participations",
+      "status": 200,
+      "duration_ms": 16.05,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 7, \"event_name\": \"毽球验收自动演练-第3轮-8e6a7\", \"registration_locked_reason\": \"\"}, \"participations\": [{\"id\": 1, \"category_id\": 1, \"team_id\": 1, \"athlete_id\": null, \"seed_no\": 1, \"status\": \"active\", \"note\": \"\", \"rev\": 1, \"deleted_at\": null, \"deleted_by\": null, \"delete_batch_id\": null, \"event_id\": 7, \"event_name_snapshot\": \"\", \"archived_at\": null, \"history_json\": \"{}\", \"subject\": \"验3A\", \"school_id\": 1, \"subject_id\": 1, \"school_name\": \"验收3号学校A\", \"school_short\": \"验3A\", \"display\": \"验3A\", \"kind\": \"team\", \"members\": [{\"id\": 1, \"name\": \"运动员R3A1\", \"gender\": \"male\", \"athlete_jersey\": \"\", \"jersey_no\": \"1\", \"is_captain\": 1}, {\"id\": 2, \"name\": \"运动员R3A2\", \"gender\": \"male\", \"athlete_jersey\": \"\", \"jersey"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/events/7/schools",
+      "status": 200,
+      "duration_ms": 16.9,
+      "response_preview": "{\"ok\": true, \"schools\": [{\"id\": 1, \"event_id\": 7, \"name\": \"验收3号学校A\", \"short_name\": \"验3A\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 2, \"event_id\": 7, \"name\": \"验收3号学校B\", \"short_name\": \"验3B\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 3, \"event_id\": 7, \"name\": \"验收3号学校C\", \"short_name\": \"验3C\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}, {\"id\": 4, \"event_id\": 7, \"name\": \"验收3号学校D\", \"short_name\": \"验3D\", \"note\": \"\", \"rev\": 1, \"group_id\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"athlete_count\": 3, \"team_count\": 1}]}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw",
+      "status": 200,
+      "duration_ms": 15.65,
+      "response_preview": "{\"ok\": true, \"draw\": null, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收3号学校A\", \"display\": \"验3A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收3号学校B\", \"display\": \"验3B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收3号学校C\", \"display\": \"验3C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收3号学校D\", \"display\": \"验3D\"}], \"manual_result\": null, \"roster_hash\": \"01a89a22f4041b782e59d6589a7b03d72157d254191d14b72606e32a4855ef2f\", \"history\": [], \"blocked_reason\": \"\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw",
+      "status": 200,
+      "duration_ms": 24.44,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"drawing\", \"rev\": 1, \"revealed\": 0, \"created_at\": \"2026-11-16 22:19:08\", \"confirmed_at\": null, \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收3号学校A\", \"display\": \"验3A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收3号学校B\", \"display\": \"验3B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收3号学校C\", \"display\": \"验3C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收3号学校D\", \"display\": \"验3D\"}], \"steps\": [], \"groups\": [{\"name\": \"A组\", \"capacity\": 2, \"members\": []}, {\"name\": \"B组\", \"capacity\": 2, \"members\": []}], \"created_by_name\": \"编排成绩员\", \"confirmed_by_name\": \"\", \"stale\": false}}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/confirm",
+      "status": 409,
+      "duration_ms": 6.65,
+      "response_preview": "{\"ok\": false, \"code\": \"draw_incomplete\", \"message\": \"请先揭晓全部学校，再确认抽签结果\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/complete",
+      "status": 200,
+      "duration_ms": 11.97,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"complete\", \"rev\": 2, \"revealed\": 4, \"created_at\": \"2026-11-16 22:19:08\", \"confirmed_at\": null, \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收3号学校A\", \"display\": \"验3A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收3号学校B\", \"display\": \"验3B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收3号学校C\", \"display\": \"验3C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收3号学校D\", \"display\": \"验3D\"}], \"steps\": [{\"participation_id\": 2, \"group\": 0, \"pot\": 1, \"number\": 1, \"display\": \"验3B\", \"school_name\": \"验收3号学校B\", \"seed_no\": 2}, {\"participation_id\": 1, \"group\": 1, \"pot\": 1, \"number\": 2, \"display\": \"验3A\", \"school_name\": \"验收3号学校A\", \"seed_no\": 1}, {\"participation_id\": 4, \"group\": 0, \"pot\": 2, \"number\": 3, \"display\": \"验"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw",
+      "status": 403,
+      "duration_ms": 14.79,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/group-draw/confirm",
+      "status": 200,
+      "duration_ms": 21.76,
+      "response_preview": "{\"ok\": true, \"draw\": {\"id\": 1, \"category_id\": 1, \"method\": \"seeded\", \"status\": \"confirmed\", \"rev\": 3, \"revealed\": 4, \"created_at\": \"2026-11-16 22:19:08\", \"confirmed_at\": \"2026-11-16 22:19:08\", \"cancel_reason\": \"\", \"capacities\": [2, 2], \"total\": 4, \"roster\": [{\"id\": 1, \"seed_no\": 1, \"school_id\": 1, \"school_name\": \"验收3号学校A\", \"display\": \"验3A\"}, {\"id\": 2, \"seed_no\": 2, \"school_id\": 2, \"school_name\": \"验收3号学校B\", \"display\": \"验3B\"}, {\"id\": 3, \"seed_no\": 3, \"school_id\": 3, \"school_name\": \"验收3号学校C\", \"display\": \"验3C\"}, {\"id\": 4, \"seed_no\": 4, \"school_id\": 4, \"school_name\": \"验收3号学校D\", \"display\": \"验3D\"}], \"steps\": [{\"participation_id\": 2, \"group\": 0, \"pot\": 1, \"number\": 1, \"display\": \"验3B\", \"school_name\": \"验收3号学校B\", \"seed_no\": 2}, {\"participation_id\": 1, \"group\": 1, \"pot\": 1, \"number\": 2, \"display\": \"验3A\", \"school_name\": \"验收3号学校A\", \"seed_no\": 1}, {\"participation_id\": 4, \"group\": 0, \"pot\": 2, \"number\""
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/categories/1/group-draw/notice.html",
+      "status": 200,
+      "duration_ms": 17.21,
+      "response_preview": "<2962 bytes>"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/schedule/stages",
+      "status": 200,
+      "duration_ms": 22.16,
+      "response_preview": "{\"ok\": true, \"stage_id\": 1, \"revision\": 1, \"message\": \"阶段草稿已保存，请核对并确认\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/preview",
+      "status": 200,
+      "duration_ms": 20.03,
+      "response_preview": "{\"ok\": true, \"graph\": {\"purpose\": \"group\", \"name\": \"小组赛\", \"matches\": [], \"awards\": [], \"byes\": [], \"groups\": [{\"name\": \"A组\", \"members\": [2, 4]}, {\"name\": \"B组\", \"members\": [1, 3]}]}, \"definition\": {\"purpose\": \"group\", \"name\": \"小组赛\", \"draw_id\": 1}, \"revision\": 1, \"definition_hash\": \"911e10c5248901e76bb81181ec33fa558327d0b3c5a401837df9f913928ae87e\", \"basis_hash\": \"e87a8a1aad19ae2476b38cd948d9ca0f18a4ff87b35f7ce013e50e28bea04ff3\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 200,
+      "duration_ms": 15.92,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 7, \"event_name\": \"毽球验收自动演练-第3轮-8e6a7\"}, \"plan\": null, \"manual_result\": null}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/confirm",
+      "status": 403,
+      "duration_ms": 14.56,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/schedule-stages/1/confirm",
+      "status": 200,
+      "duration_ms": 24.74,
+      "response_preview": "{\"ok\": true, \"stage_id\": 1, \"revision\": 2, \"match_ids\": {}, \"message\": \"阶段已确认，正式场次已保存\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 200,
+      "duration_ms": 18.03,
+      "response_preview": "{\"ok\": true, \"category\": {\"id\": 1, \"group_id\": 1, \"gender\": \"male\", \"kind\": \"team\", \"name\": \"男子三人赛\", \"seq\": 1, \"team_rules_json\": null, \"rules_revision\": 1, \"group_name\": \"公开组\", \"group_code\": \"OPEN\", \"event_id\": 7, \"event_name\": \"毽球验收自动演练-第3轮-8e6a7\"}, \"plan\": {\"id\": 1, \"category_id\": 1, \"name\": \"项目赛程\", \"status\": \"draft\", \"version\": 1, \"params_json\": \"{\\\"managed_schedule\\\":1}\", \"locked_by\": null, \"locked_at\": null, \"created_at\": \"2026-11-16 22:19:08\", \"updated_at\": \"2026-11-16 22:19:08\", \"stages\": [{\"id\": 1, \"plan_id\": 1, \"seq\": 1, \"kind\": \"round_robin\", \"name\": \"小组赛\", \"params_json\": \"{\\\"schedule_meta\\\": {\\\"version\\\": 1, \\\"revision\\\": 2, \\\"state\\\": \\\"confirmed\\\", \\\"definition\\\": {\\\"purpose\\\": \\\"group\\\", \\\"name\\\": \\\"小组赛\\\", \\\"draw_id\\\": 1}, \\\"awards\\\": [], \\\"match_ids\\\": {}, \\\"confirmed_by\\\": 1, \\\"confirmed_at\\\": \\\"2026-11-16 22:19:08\\\", \\\"definition_hash\\\": \\\"911e10c5248901e76bb81181ec33fa"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/exports/schedule.csv?category_id=1",
+      "status": 403,
+      "duration_ms": 16.75,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色不能查看该部分\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/auto-schedule/preview",
+      "status": 200,
+      "duration_ms": 8.14,
+      "response_preview": "{\"ok\": true, \"preview_id\": \"33aQfEV7J5JnnvHAKvCyPArV2wPE-rb1p9BfFr7ghfU\", \"expires_in\": 600, \"complete\": true, \"status\": \"complete\", \"schedule\": [{\"id\": -2, \"code\": \"新增2\", \"stage\": \"小组赛\", \"home\": \"验收3号学校A\", \"away\": \"验收3号学校C\", \"venue_id\": 1, \"venue\": \"1号场地\", \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 09:30\", \"duration_minutes\": 30, \"rest_minutes\": 20, \"action\": \"新增\", \"protected\": false}, {\"id\": -1, \"code\": \"新增1\", \"stage\": \"小组赛\", \"home\": \"验收3号学校B\", \"away\": \"验收3号学校D\", \"venue_id\": 2, \"venue\": \"2号场地\", \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 09:30\", \"duration_minutes\": 30, \"rest_minutes\": 20, \"action\": \"新增\", \"protected\": false}], \"unplaced\": [], \"reason\": \"\", \"changed\": 2, \"new\": 2, \"kept\": 0, \"legacy_estimates\": 0, \"settings\": {\"stage_ids\": [1], \"duration_minutes\": 30, \"rest_minutes\": 20, \"mode\": \"fill\", \"windows\": [{\"venue_id\": 1, \"start\": \"2026-11-17 09:00\", \"end\": \"2026-11-17 "
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/categories/1/auto-schedule/confirm",
+      "status": 200,
+      "duration_ms": 23.33,
+      "response_preview": "{\"ok\": true, \"match_ids\": [1, 2], \"new\": 2, \"changed\": 2, \"rules_updated\": 0, \"message\": \"已保存2场比赛安排\"}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches?category_id=1&offset=0&limit=100&with_sets=1&sort=round&stage_id=1",
+      "status": 200,
+      "duration_ms": 17.52,
+      "response_preview": "{\"ok\": true, \"matches\": [{\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验3B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 4, \"label\": \"验3D\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\""
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/matches?category_id=1&offset=0&limit=100&with_sets=1&sort=round&stage_id=1",
+      "status": 200,
+      "duration_ms": 9.37,
+      "response_preview": "{\"ok\": true, \"matches\": [{\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验3B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 4, \"label\": \"验3D\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\""
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "GET",
+      "path": "/api/exports/schedule.csv?category_id=1",
+      "status": 200,
+      "duration_ms": 8.31,
+      "response_preview": "<369 bytes>"
+    },
+    {
+      "round": 3,
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/api/categories/1/schedule",
+      "status": 401,
+      "duration_ms": 12.67,
+      "response_preview": "{\"ok\": false, \"code\": \"unauthorized\", \"message\": \"请先登录\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/check-in",
+      "status": 404,
+      "duration_ms": 3.99,
+      "response_preview": "{\"ok\": false, \"code\": \"not_found\", \"message\": \"接口不存在：GET /api/check-in\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 200,
+      "duration_ms": 13.29,
+      "response_preview": "{\"ok\": true, \"message\": \"已领取\", \"recorder_id\": 3, \"recorder_name\": \"记录员甲\", \"recording_started\": false, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_revision\": 1, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · 15分，直接获胜，15分封顶；决胜局沿用\", \"rules_scope\": \"event\", \"event_rules_state\": \"unified\", \"rules_state\": \"frozen\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/2/claim",
+      "status": 200,
+      "duration_ms": 24.0,
+      "response_preview": "{\"ok\": true, \"message\": \"已领取\", \"recorder_id\": 4, \"recorder_name\": \"记录员乙\", \"recording_started\": false, \"rules\": {\"schema_version\": 1, \"max_sets\": 3, \"regular\": {\"mode\": \"target\", \"target_points\": 15, \"win_by\": 1, \"point_cap\": 15}, \"deciding\": null}, \"rules_revision\": 1, \"rules_hash\": \"6d4ed36b4159557bd7cc9d20e097c3841289d99b26e523f5161fe4fd19c28170\", \"rules_summary\": \"3局2胜 · 15分，直接获胜，15分封顶；决胜局沿用\", \"rules_scope\": \"event\", \"event_rules_state\": \"unified\", \"rules_state\": \"frozen\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/start",
+      "status": 200,
+      "duration_ms": 21.07,
+      "response_preview": "{\"ok\": true, \"message\": \"已开始处理\", \"recorder_id\": 3, \"recorder_name\": \"记录员甲\", \"recording_started\": true, \"can_claim\": false, \"claim_block_reason\": \"该记录已被领取\", \"can_release\": false, \"release_block_reason\": \"已开始处理或已提交，不能取消领取\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/2/start",
+      "status": 200,
+      "duration_ms": 20.58,
+      "response_preview": "{\"ok\": true, \"message\": \"已开始处理\", \"recorder_id\": 4, \"recorder_name\": \"记录员乙\", \"recording_started\": true, \"can_claim\": false, \"claim_block_reason\": \"该记录已被领取\", \"can_release\": false, \"release_block_reason\": \"已开始处理或已提交，不能取消领取\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 409,
+      "duration_ms": 20.47,
+      "response_preview": "{\"ok\": false, \"code\": \"recording_owned\", \"message\": \"该场次已由其他记录员领取，请联系成绩人员转交\", \"outcome\": \"unknown\"}"
+    },
+    {
+      "round": 3,
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/recording/match/1/claim",
+      "status": 403,
+      "duration_ms": 3.63,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"当前角色没有该操作权限\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 16.76,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验3B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 4, \"label\": \"验3D\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 403,
+      "duration_ms": 6.69,
+      "response_preview": "{\"ok\": false, \"code\": \"forbidden\", \"message\": \"请先领取记录任务；其他记录员的任务需由成绩人员转交\", \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 6.81,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验3B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 4, \"label\": \"验3D\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 422,
+      "duration_ms": 56.75,
+      "response_preview": "{\"ok\": false, \"code\": \"invalid_package\", \"message\": \"提交数据未通过校验，请核对后重试\", \"detail\": {\"errors\": [\"第1局比分不合法或超过分数上限\", \"正常完成的比赛必须有一方赢得2局\", \"事件 30：第1局已结束或上一局尚未结束，不能记分\", \"提交局分与得分过程回放结果不一致，或缺少对应局分/过程\"]}, \"outcome\": \"not_committed\"}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 15.37,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验3B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 4, \"label\": \"验3D\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "GET",
+      "path": "/api/matches/1",
+      "status": 200,
+      "duration_ms": 7.39,
+      "response_preview": "{\"ok\": true, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"ready\", \"status_name\": \"待记录\", \"result_status\": null, \"result_status_name\": \"\", \"result_version\": 0, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", \"dependency_note\": \"\", \"home\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 2, \"label\": \"验3B\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \"source_label\": \"\"}, \"away\": {\"type\": \"participation\", \"type_name\": \"指定队伍\", \"participation_id\": 4, \"label\": \"验3D\", \"source_match_id\": null, \"source_pool_id\": null, \"source_rank\": null, \"resolved\": true, \"reason\": \"\", \""
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 200,
+      "duration_ms": 589.71,
+      "response_preview": "{\"ok\": true, \"submission_id\": 1, \"duplicate\": false, \"message\": \"成绩已提交并确认\", \"affected\": [], \"reset_match_created\": false, \"stale_pools\": [], \"placements\": {\"updated\": 0, \"invalidated\": [], \"conflicts\": []}, \"receipt\": {\"uid\": \"submit-8a0200ba91d5436280\", \"kind\": \"match\", \"subject_id\": 1, \"payload_hash\": \"a4ca75a446fe2e6a3bd178f4a6f10ffe5f3b82d0282aa3d79823aaee0a534a45\", \"applied_version\": 1, \"status\": \"confirmed\", \"submission_id\": 1}, \"match\": {\"id\": 1, \"public_code\": \"M001\", \"schedule_role\": \"\", \"schedule_revision\": 1, \"winner_rank\": null, \"loser_rank\": null, \"category_id\": 1, \"stage_id\": 1, \"pool_id\": 1, \"round_no\": 1, \"round_label\": \"A组第1轮\", \"seq\": 1, \"venue_id\": 2, \"scheduled_at\": \"2026-11-17 09:00\", \"status\": \"finished\", \"status_name\": \"已确认\", \"result_status\": \"normal\", \"result_status_name\": \"正常完成\", \"result_version\": 1, \"plan_id\": 1, \"plan_version\": 1, \"note\": \"\", \"manual_note\": \"\", "
+    },
+    {
+      "round": 3,
+      "role": "recorder",
+      "method": "POST",
+      "path": "/api/scoring/submit",
+      "status": 200,
+      "duration_ms": 650.99,
+      "response_preview": "{\"ok\": true, \"duplicate\": true, \"submission_id\": 1, \"status\": \"confirmed\", \"message\": \"该提交已接收，未重复保存\", \"receipt\": {\"uid\": \"submit-8a0200ba91d5436280\", \"kind\": \"match\", \"subject_id\": 1, \"payload_hash\": \"a4ca75a446fe2e6a3bd178f4a6f10ffe5f3b82d0282aa3d79823aaee0a534a45\", \"applied_version\": 1, \"submission_id\": 1, \"status\": \"confirmed\"}}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/matches/1/submissions",
+      "status": 200,
+      "duration_ms": 7.49,
+      "response_preview": "{\"ok\": true, \"submissions\": [{\"id\": 1, \"uid\": \"submit-8a0200ba91d5436280\", \"kind\": \"match\", \"match_id\": 1, \"individual_result_id\": null, \"device\": \"acceptance-runner\", \"base_version\": 0, \"plan_version\": 1, \"payload_hash\": \"a4ca75a446fe2e6a3bd178f4a6f10ffe5f3b82d0282aa3d79823aaee0a534a45\", \"home_participation\": 2, \"away_participation\": 4, \"status\": \"confirmed\", \"message\": \"\", \"user_id\": 3, \"received_at\": \"2026-11-16 22:19:08\", \"user_name\": \"记录员甲\"}]}"
+    },
+    {
+      "round": 3,
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/pools/1/standings",
+      "status": 200,
+      "duration_ms": 16.67,
+      "response_preview": "{\"ok\": true, \"rows\": [{\"participation_id\": 2, \"label\": \"验3B\", \"played\": 1, \"wins\": 1, \"losses\": 0, \"forfeits\": 0, \"points\": 2, \"sets_won\": 2, \"sets_lost\": 1, \"points_won\": 42, \"points_lost\": 34, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"2\", 2, 1], \"z_value\": [\"num\", \"21/17\", 42, 34], \"status\": \"ok\", \"tie_set\": \"\", \"rank_from\": null, \"rank_to\": null, \"by_lot\": false, \"position\": 1, \"rank\": 1, \"c_text\": \"2/1\", \"z_text\": \"42/34\", \"c_number\": 2.0, \"z_number\": 1.2352941176470589, \"ratio_note\": \"\", \"pool_rank\": 1, \"project_rank\": 1, \"project_rank_text\": \"第1名\"}, {\"participation_id\": 4, \"label\": \"验3D\", \"played\": 1, \"wins\": 0, \"losses\": 1, \"forfeits\": 0, \"points\": 1, \"sets_won\": 1, \"sets_lost\": 2, \"points_won\": 34, \"points_lost\": 42, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"1/2\", 1, 2], \"z_value\": [\"num\", \"17/21\", 34, 42], \"status\": \"ok\", \"tie_"
+    },
+    {
+      "round": 3,
+      "role": "organizer",
+      "method": "POST",
+      "path": "/api/pools/1/confirm",
+      "status": 200,
+      "duration_ms": 23.07,
+      "response_preview": "{\"ok\": true, \"message\": \"已确认 2 个名次\", \"affected\": [], \"placements\": {\"updated\": 0, \"invalidated\": [], \"conflicts\": []}, \"manual_review\": [], \"standings\": {\"rows\": [{\"participation_id\": 2, \"label\": \"验3B\", \"played\": 1, \"wins\": 1, \"losses\": 0, \"forfeits\": 0, \"points\": 2, \"sets_won\": 2, \"sets_lost\": 1, \"points_won\": 42, \"points_lost\": 34, \"lot_value\": null, \"byes\": 0, \"bye_win\": false, \"c_value\": [\"num\", \"2\", 2, 1], \"z_value\": [\"num\", \"21/17\", 42, 34], \"status\": \"ok\", \"tie_set\": \"\", \"rank_from\": null, \"rank_to\": null, \"by_lot\": false, \"position\": 1, \"rank\": 1, \"c_text\": \"2/1\", \"z_text\": \"42/34\", \"c_number\": 2.0, \"z_number\": 1.2352941176470589, \"ratio_note\": \"\", \"pool_rank\": 1, \"project_rank\": 1, \"project_rank_text\": \"第1名\"}, {\"participation_id\": 4, \"label\": \"验3D\", \"played\": 1, \"wins\": 0, \"losses\": 1, \"forfeits\": 0, \"points\": 1, \"sets_won\": 1, \"sets_lost\": 2, \"points_won\": 34, \"points_lost\": 42"
+    }
+  ]
+}

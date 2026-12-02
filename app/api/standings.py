@@ -10,7 +10,7 @@ from ..domain.validation import payload_hash
 from ..errors import bad_request, conflict, forbidden, not_found
 from ..http_server import route
 from ..result_safety import atomic_result
-from .common import category_context, get_or_404, plan_effective
+from .common import category_context, get_or_404, plan_effective, team_points_multiplier
 
 ADMIN = ("admin",)
 ORG = ("admin", "organizer")
@@ -492,6 +492,7 @@ def review_manual_placements_after_pool_confirm(conn, category_id: int, pool) ->
 def list_placements(ctx):
     category_id = int(ctx.params["category_id"])
     cat = category_context(ctx.conn, category_id)
+    multiplier = team_points_multiplier(ctx.conn, cat["event_id"])
     if cat["kind"] == "individual":
         rows = db.q(ctx.conn, """SELECT pl.*, p.id AS result_participation_id,
                        a.name AS subject, COALESCE(s.short_name, s.name) AS school_name,
@@ -512,8 +513,8 @@ def list_placements(ctx):
             item["participation_id"] = item.pop("result_participation_id")
             if item["result_status"] == "dsq":
                 item.update(category_id=category_id, rank_no=None, status="dsq", source=None, note=None)
-            base, multiplier, pts = points.placement_points(item["rank_no"], cat["kind"])
-            item.update(base_points=base, multiplier=multiplier, points=pts)
+            base, mult, pts = points.placement_points(item["rank_no"], cat["kind"], team_multiplier=multiplier)
+            item.update(base_points=base, multiplier=mult, points=pts)
             out.append(item)
         return {"category": cat, "placements": out}
     rows = db.q(ctx.conn,
@@ -531,8 +532,8 @@ def list_placements(ctx):
     out = []
     for r in rows:
         item = dict(r)
-        base, multiplier, pts = points.placement_points(r["rank_no"], cat["kind"])
-        item.update({"base_points": base, "multiplier": multiplier, "points": pts})
+        base, mult, pts = points.placement_points(r["rank_no"], cat["kind"], team_multiplier=multiplier)
+        item.update({"base_points": base, "multiplier": mult, "points": pts})
         out.append(item)
     return {"category": cat, "placements": out}
 
@@ -620,9 +621,12 @@ def auto_placements(ctx):
     if not derived:
         raise bad_request("目前没有可推导的名次，请先完成并确认相关比赛，或手工录入现场确认结果")
 
+    # 自动/小组推导的 pending 可重新生成；人工名次无论 confirmed 还是 pending
+    # 都占位，防止用另一条 auto+confirmed 绕过人工核对。仅下游作废专用记录放行。
     existing = {r["rank_no"]: r for r in db.q(
         ctx.conn,
-        "SELECT * FROM placements WHERE category_id = ? AND rank_no IS NOT NULL AND status = 'confirmed'",
+        """SELECT * FROM placements WHERE category_id = ? AND rank_no IS NOT NULL
+           AND (status = 'confirmed' OR source NOT IN ('auto','standings'))""",
         (category_id,))}
     saved = 0
     conflicts: list[dict] = []
@@ -631,19 +635,32 @@ def auto_placements(ctx):
             holder = existing.get(item["rank_no"])
             if holder and holder["participation_id"] != item["participation_id"] \
                     and holder["source"] not in ("auto", "standings"):
-                conflicts.append({"rank_no": item["rank_no"],
-                                  "held_by": holder["participation_id"],
-                                  "source": holder["source"],
-                                  "reason": "该名次已有现场确认结果，系统不自动覆盖"})
-                continue
+                invalidated_manual = (holder["status"] == "pending" and
+                    str(holder["note"] or "").startswith("前序改判导致相关场次旧结果作废"))
+                if not invalidated_manual:
+                    conflicts.append({"rank_no": item["rank_no"],
+                                      "held_by": holder["participation_id"],
+                                      "source": holder["source"],
+                                      "reason": "该名次已有现场确认或待核对结果，系统不自动覆盖"})
+                    continue
             status = "confirmed" if confirm else "pending"
             row = db.q1(ctx.conn,
                         "SELECT * FROM placements WHERE category_id = ? AND participation_id = ?",
                         (category_id, item["participation_id"]))
             if row:
                 if row["source"] not in ("auto", "standings"):
-                    conflicts.append({"participation_id": row["participation_id"],
-                                      "reason": "保留人工或个人项目名次，需人工核对"})
+                    # 仅本次下游作废造成的人工待确认记录可由新比赛结果重推导；
+                    # 其他人工名次（包括普通 pending）仍必须人工核对，不能静默覆盖。
+                    invalidated_manual = (row["status"] == "pending" and
+                        str(row["note"] or "").startswith("前序改判导致相关场次旧结果作废"))
+                    if not invalidated_manual:
+                        conflicts.append({"participation_id": row["participation_id"],
+                                          "reason": "保留人工或个人项目名次，需人工核对"})
+                        continue
+                if (row["status"] == status and row["rank_no"] == item["rank_no"]
+                        and row["source"] == item["source"] and row["note"] == item["note"]
+                        and (status == "confirmed" or
+                             (row["confirmed_by"] is None and row["confirmed_at"] is None))):
                     continue
                 db.update(ctx.conn, "placements", row["id"], {
                     "rank_no": item["rank_no"], "status": status, "source": item["source"],
@@ -658,9 +675,11 @@ def auto_placements(ctx):
                     "confirmed_by": ctx.user["id"] if confirm else None,
                     "confirmed_at": db.now(ctx.conn) if confirm else None})
             saved += 1
-        recompute_category_points(ctx.conn, category_id)
-    security.audit(ctx.conn, ctx.user, "auto_placements", "category", category_id,
-                   {"count": saved, "confirm": confirm})
+        if saved:
+            recompute_category_points(ctx.conn, category_id)
+    if saved or conflicts:
+        security.audit(ctx.conn, ctx.user, "auto_placements", "category", category_id,
+                       {"count": saved, "confirm": confirm})
     return {"saved": saved, "confirmed": confirm, "placements": derived, "conflicts": conflicts,
             "notes": notes + ["未列出的名次需通过评次赛或现场确认录入，系统不会自动补造"]}
 
@@ -814,6 +833,7 @@ def _ranks_from_snapshot(conn, pool, notes: list[str]) -> list[dict]:
 def recompute_category_points(conn, category_id: int) -> int:
     """按已确认名次重算该项目学校积分明细（先清后写，避免重复追加）。"""
     cat = category_context(conn, category_id)
+    multiplier = team_points_multiplier(conn, cat["event_id"])
     placements = db.q(conn,
                       """SELECT pl.*, COALESCE(t.school_id, a.school_id) AS school_id
                            FROM placements pl
@@ -825,15 +845,63 @@ def recompute_category_points(conn, category_id: int) -> int:
     db.run(conn, "DELETE FROM school_points WHERE category_id = ?", (category_id,))
     count = 0
     for pl in placements:
-        base, multiplier, pts = points.placement_points(pl["rank_no"], cat["kind"])
+        base, mult, pts = points.placement_points(pl["rank_no"], cat["kind"], team_multiplier=multiplier)
         db.insert(conn, "school_points", {
             "event_id": cat["event_id"], "group_id": cat["group_id"], "school_id": pl["school_id"],
             "category_id": category_id, "participation_id": pl["participation_id"],
             "placement_id": pl["id"], "rank_no": pl["rank_no"] or 0,
-            "base_points": base, "multiplier": multiplier, "points": pts,
+            "base_points": base, "multiplier": mult, "points": pts,
             "placement_version": pl["version"]})
         count += 1
     return count
+
+
+def save_event_multiplier(conn, event_id: int, body: dict) -> dict:
+    """修改三人赛团体总分倍率：重算全部已确认积分，并清除旧的总分并列现场确认。"""
+    if not conn.in_transaction:
+        raise RuntimeError('Multiplier change requires a write transaction')
+    get_or_404(conn, 'events', event_id, '赛事')
+    before = team_points_multiplier(conn, event_id)
+    value = body.get('multiplier')
+    if type(value) is not int or not 1 <= value <= 10:
+        raise bad_request('团体总分倍率必须是 1—10 的整数', code='invalid_multiplier')
+    if type(body.get('expected_multiplier')) is not int or body['expected_multiplier'] != before:
+        raise conflict('团体总分倍率已被修改，请刷新后重新核对', code='multiplier_conflict',
+                       detail={'multiplier': before})
+    if value == before:
+        return {'before': before, 'multiplier': before, 'changed': False,
+                'recomputed_categories': 0, 'recomputed_rows': 0, 'cleared_tiebreaks': 0}
+    db.update(conn, 'events', event_id, {'team_points_multiplier': value})
+    categories = db.q(conn, """SELECT c.id FROM categories c JOIN groups g ON g.id=c.group_id
+        WHERE g.event_id=? AND c.kind='team' ORDER BY c.id""", (event_id,))
+    rows = 0
+    for cat in categories:
+        rows += recompute_category_points(conn, cat['id'])
+    # 总分口径变化后，旧的并列现场确认不再可信，一律清除待重新录入。
+    cleared = 0
+    for group in db.q(conn, 'SELECT id FROM groups WHERE event_id=?', (event_id,)):
+        cleared += len(db.q(conn, 'SELECT school_id FROM school_tiebreaks WHERE group_id=?', (group['id'],)))
+        db.run(conn, 'DELETE FROM school_tiebreaks WHERE group_id=?', (group['id'],))
+    return {'before': before, 'multiplier': value, 'changed': True,
+            'recomputed_categories': len(categories), 'recomputed_rows': rows, 'cleared_tiebreaks': cleared}
+
+
+@route('PUT', r'/api/events/(?P<event_id>\d+)/team-points-multiplier', roles=ADMIN)
+def save_team_points_multiplier(ctx):
+    event_id = int(ctx.params['event_id'])
+    with db.tx(ctx.conn):
+        result = save_event_multiplier(ctx.conn, event_id, ctx.body or {})
+        if not result['changed']:
+            return {'message': '团体总分倍率未变化', **result}
+        security.audit(ctx.conn, ctx.user, 'update_team_points_multiplier', 'event', event_id,
+                       {'before': result['before'], 'after': result['multiplier'],
+                        'recomputed_categories': result['recomputed_categories'],
+                        'recomputed_rows': result['recomputed_rows'],
+                        'cleared_tiebreaks': result['cleared_tiebreaks']})
+        message = f"团体总分倍率已改为 {result['multiplier']} 倍，已确认名次积分已重算"
+        if result['cleared_tiebreaks']:
+            message += '；原总分并列现场确认结果已清除，需重新录入'
+        return {'message': message, **result}
 
 
 def group_started(conn, group_id) -> bool:

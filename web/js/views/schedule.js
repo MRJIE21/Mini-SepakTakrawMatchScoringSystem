@@ -1,11 +1,13 @@
 /* One schedule, explicit stage sources, on-demand editors. */
 import { api, download, captureRequestContext, newUid, openHtml, getToken } from '../api.js';
 import { state, registerView, go, replaceViewParams } from '../main.js';
+import { canView } from '../permissions.js';
 import { workspaceLink } from '../workspaceContext.js';
 import { renderGroupDraw } from '../groupDraw.js';
 import { renderGroupResult } from '../drawDisplay.js';
 import { openAutoSchedule } from '../autoSchedule.js';
-import { stageLabel, sourceLabel, rankRange } from '../scheduleStageModel.js';
+import { stageLabel, sourceLabel, rankRange, knockoutSummary } from '../scheduleStageModel.js';
+import { openStageRules, stageRulesText } from '../stageRulesEditor.js';
 import { readPendingRequest, writePendingRequest, removePendingRequest, capturePendingRequestScope } from '../pendingRequests.js';
 import { h, clear, field, selectInput, textInput, numberInput, dateTimeInput, formDialog,
   modal, toast, confirmAsync, promptDialog, statusBadge, matchStatusBadge, loadingState, errorState, emptyState,
@@ -111,18 +113,23 @@ async function render({ el, params, signal, requestContext = captureRequestConte
       body.append(h('details.panel.schedule-group-display', h('summary', '分组显示'), renderGroupResult(cat, plan, schedule),
         h('button.btn.small', { onclick: () => load() }, '刷新分组显示')));
       body.append(h('div.schedule-heading', h('h3', '比赛赛程'),
-        canManage ? h('div.row.tight', h('button.btn.btn-primary', { onclick: () => {
-          if (!guardClose()) return;
-          generation++;
-          autoEditor = openAutoSchedule({ root: body, category: cat, plan, venues, initialStage: stageId, event: state.structure?.event,
-            client, previewRequest: (path, values) => api.post(path, values, { context: requestContext, signal }), isCurrent: alive,
-            onBack: () => { autoEditor = null; load(); }, onSaved: () => { autoEditor = null; sort = 'schedule'; load(); } });
-        } }, '自动编排'), h('button.btn', { onclick: () => openSettings() }, '设置后续赛程'),
-          h('button.btn.btn-primary', { onclick: () => openAdd() }, '新增比赛'),
-          h('button.btn', { onclick: () => download('/api/exports/schedule.csv',
-            { category_id: cat.id }, 'schedule.csv', { isCurrent: alive }).catch(report) }, '本项目赛程 CSV'),
-          h('button.btn', { onclick: () => download('/api/exports/schedule.csv',
-            { event_id: cat.event_id }, 'schedule.csv', { isCurrent: alive }).catch(report) }, '全部赛程 CSV（整届）')) : null));
+        h('div.row.tight',
+          canView(state.user.role, 'bracket') ? h('a.btn', { href: `#/bracket?category=${cat.id}` }, '淘汰及评次图') : null,
+          canManage ? [
+            h('button.btn.btn-primary', { onclick: () => {
+              if (!guardClose()) return;
+              generation++;
+              autoEditor = openAutoSchedule({ root: body, category: cat, plan, venues, initialStage: stageId, event: state.structure?.event,
+                client, previewRequest: (path, values) => api.post(path, values, { context: requestContext, signal }), isCurrent: alive,
+                onBack: () => { autoEditor = null; load(); }, onSaved: () => { autoEditor = null; sort = 'schedule'; load(); } });
+            } }, '自动编排'),
+            h('button.btn', { onclick: () => openSettings() }, '设置后续赛程'),
+            h('button.btn.btn-primary', { onclick: () => openAdd() }, '新增比赛'),
+            h('button.btn', { onclick: () => download('/api/exports/schedule.csv',
+              { category_id: cat.id }, 'schedule.csv', { isCurrent: alive }).catch(report) }, '本项目赛程 CSV'),
+            h('button.btn', { onclick: () => download('/api/exports/schedule.csv',
+              { event_id: cat.event_id }, 'schedule.csv', { isCurrent: alive }).catch(report) }, '全部赛程 CSV（整届）'),
+          ] : null)));
       body.append(h('nav.schedule-stages', { 'aria-label': '比赛阶段' }, ...stages.map(item => h('button', {
         class: `btn${stageId === item.id ? ' active' : ''}`, onclick: () => { stageId = item.id; offset = 0; listRevision = null; load(); },
       }, stageLabel(item), item.params?.schedule_meta?.state === 'draft' ? ' · 草稿' : ''))));
@@ -136,13 +143,23 @@ async function render({ el, params, signal, requestContext = captureRequestConte
       if (stage?.params?.schedule_meta && canManage) {
         const data = stage.params.schedule_meta;
         body.append(h('div.schedule-stage-state', statusBadge(data.state === 'draft' ? '阶段草稿' : '阶段已确认', data.state === 'draft' ? 'warn' : 'ok'),
-          h('span.small.muted', data.definition.purpose === 'knockout' ? '各组前两名晋级 · 相邻组同名次首轮 · 完整决出第1—4名'
+          h('span.small.muted', data.definition.purpose === 'knockout' ? knockoutSummary(data.definition)
             : data.definition.purpose === 'placement' ? `各组第${data.definition.source_rank}名 · 决出第${data.definition.rank_from}—${data.definition.rank_to}名` : '逐场录入组委会赛程'),
           h('div.row.tight', data.state === 'draft' ? [data.definition.purpose !== 'group' ? h('button.btn.small', { onclick: () => openSettings(stage) }, '编辑设置') : null,
             h('button.btn.small', { onclick: () => openPreview(stage.id, data.revision) }, '核对阶段'),
             h('button.btn.small', { onclick: async () => { if (await confirmAsync('删除阶段草稿', `删除“${stage.name}”草稿？`, '删除')) {
               try { await client.del(`/api/schedule-stages/${stage.id}`, { category_id: cat.id, base_revision: data.revision }); await load(); } catch (e) { report(e); }
             } } }, '删除草稿')] : administrator ? h('button.btn.small', { onclick: () => retract(stage) }, '撤回确认') : null)));
+      }
+      if (stage) {
+        const config = stage.params?.team_rules;
+        const hasStageRules = config && (config.override != null || config.finals != null);
+        if (canManage || hasStageRules) {
+          body.append(h('div.schedule-stage-rules.row.tight',
+            h('span.small.muted', `比赛规则：${stageRulesText(stage)}`),
+            canManage ? h('button.btn.small', { onclick: () => openStageRules({ stage, client,
+              isCurrent: () => alive() && gen === generation, onSaved: load }) }, '设置规则') : null));
+        }
       }
       const list = h('div.schedule-match-list'); body.append(list);
       const query = new URLSearchParams({ category_id: cat.id, offset, limit: 100, with_sets: 1, sort });
@@ -188,7 +205,7 @@ async function render({ el, params, signal, requestContext = captureRequestConte
           match[side].label && match[side].source_label ? h('div.small.muted', match[side].source_label) : null),
           h('span.schedule-score', match.sets?.length ? match.sets.filter(s => s.winner_side === side).length : '—'))),
         destinations.length ? h('p.small.schedule-destinations', destinations.join('；')) : null,
-        h('div.small.muted', `${match.venue_name || '场地待安排'} · ${match.scheduled_at || '时间待安排'}`),
+        h('div.small.muted', `${match.venue_name || '场地待安排'} · ${match.scheduled_at || '时间待安排'}${match.rules_scope === 'stage_finals' ? ' · 决赛场次规则' : match.rules_scope === 'stage' ? ' · 阶段规则' : ''}`),
         match.recorder_name ? h('div.small.muted', `记录员：${match.recorder_name}${match.corrector_name ? ` · 更正：${match.corrector_name}` : ''}`) : null,
         canManage ? h('div.row.tight.mt', h('button.btn.small', { onclick: () => openTime(match) }, '调整场地时间'),
           !['single_elim', 'placement'].includes(stage?.kind) && match.status !== 'finished'
@@ -214,8 +231,18 @@ async function render({ el, params, signal, requestContext = captureRequestConte
     const from = numberInput(definition?.rank_from || '', { min: 1, step: 1 }), to = numberInput(definition?.rank_to || '', { min: 1, step: 1 });
     const choices = pools.map(p => ({ p, input: h('input', { type: 'checkbox',
       checked: definition?.purpose !== 'placement' || definition.pool_ids?.includes(p.id), 'data-field': `pool-${p.id}` }) }));
-    const knockout = h('div.schedule-settings-summary', h('strong', '全部小组前两名晋级'),
-      h('div.schedule-settings-tags', ...pools.map(p => h('span', `${p.name}前两名`))));
+    /* 决出 1—8 名需要恰好 4 个小组；其余情况只提供 1—4 名，避免选中后端必然拒绝的组合。 */
+    const fullBracket = pools.length === 4;
+    const pairing = selectInput([['same_rank', '同名次相邻（A1-B1 / C1-D1）'], ['cross', '交叉（A1-B2 / B1-A2）']],
+      definition?.pairing === 'cross' ? 'cross' : 'same_rank');
+    const classification = selectInput([['top4', '决出第 1—4 名'],
+      ...(fullBracket ? [['full', '决出第 1—8 名（加赛 5—8 名）']] : [])],
+      definition?.classification === 'full' && fullBracket ? 'full' : 'top4');
+    const knockout = h('div.schedule-settings-summary',
+      h('div.form-grid', field('首轮配对', pairing, { name: 'pairing' }), field('名次范围', classification, { name: 'classification' })),
+      h('strong', '全部小组前两名晋级'),
+      h('div.schedule-settings-tags', ...pools.map(p => h('span', `${p.name}前两名`))),
+      fullBracket ? null : h('div.small.muted', '决出 1—8 名需要恰好 4 个小组、每组前两名。'));
     const groupChoices = h('fieldset.schedule-settings-groups', h('legend', '参赛小组'),
       h('div.schedule-pool-options', ...choices.map(({ p, input }) => h('label', input, p.name))));
     const placement = h('div.schedule-settings-placement', field('来源名次', sourceRank, { name: 'source_rank' }), groupChoices,
@@ -243,7 +270,9 @@ async function render({ el, params, signal, requestContext = captureRequestConte
         if (!name.value.trim()) throw new Error('请填写阶段名称');
         if (purpose.value !== 'manual' && pools.length < 2) throw new Error('至少需要两个已确认的正式小组');
         const value = { purpose: purpose.value, name: name.value.trim() };
-        if (purpose.value === 'knockout') value.pool_ids = pools.map(p => p.id);
+        if (purpose.value === 'knockout') {
+          Object.assign(value, { pool_ids: pools.map(p => p.id), pairing: pairing.value, classification: classification.value });
+        }
         if (purpose.value === 'placement') {
           const ids = choices.filter(c => c.input.checked).map(c => c.p.id);
           if (ids.length < 2) throw new Error('请成对选择至少两个相邻小组');
@@ -264,11 +293,26 @@ async function render({ el, params, signal, requestContext = captureRequestConte
       if (!alive()) return;
       const graph = preview.graph;
       const byeCheck = h('input', { type: 'checkbox' });
-      const detail = h('div.schedule-preview', h('p', graph.purpose === 'knockout' ? '各组前两名晋级，分别决出冠亚军和三四名。'
-        : graph.purpose === 'placement' ? `本阶段决出第${graph.rank_from}—${graph.rank_to}名。` : '阶段确认后，可按组委会赛程逐场新增比赛。'),
-        ...graph.matches.map(m => h('div.schedule-preview-row', h('strong', `第${m.key.slice(1)}场 · ${m.round_label}`),
-          h('span', `${sourceLabel(m.home, pools)} 对 ${sourceLabel(m.away, pools)}`),
-          m.winner_rank ? h('span.small.muted', `胜者第${m.winner_rank}名，负者第${m.loser_rank}名`) : null)),
+      const fullBracket = graph.purpose === 'knockout' && preview.definition?.classification === 'full';
+      const previewRow = m => h('div.schedule-preview-row', h('strong', `第${m.key.slice(1)}场 · ${m.round_label}`),
+        h('span', `${sourceLabel(m.home, pools)} 对 ${sourceLabel(m.away, pools)}`),
+        m.winner_rank ? h('span.small.muted', `胜者第${m.winner_rank}名，负者第${m.loser_rank}名`) : null);
+      /* 12 场按轮次分块列出；1—4 名与名次赛保持原来的平铺顺序。 */
+      const roundBlocks = [];
+      for (const match of fullBracket ? graph.matches : []) {
+        const label = `第${match.round_no}轮 · ${match.round_label}`;
+        let block = roundBlocks.find(item => item.label === label);
+        if (!block) roundBlocks.push(block = { label, rows: [], roundNo: match.round_no });
+        block.rows.push(match);
+      }
+      roundBlocks.sort((a, b) => a.roundNo - b.roundNo);
+      const detail = h('div.schedule-preview', h('p', graph.purpose === 'knockout'
+          ? (fullBracket ? `各组前两名 · ${preview.definition.pairing === 'cross' ? '交叉首轮' : '相邻组同名次首轮'} · 胜者组争 1—4、负者组争 5—8 名。`
+            : '各组前两名晋级，分别决出冠亚军和三四名。')
+          : graph.purpose === 'placement' ? `本阶段决出第${graph.rank_from}—${graph.rank_to}名。` : '阶段确认后，可按组委会赛程逐场新增比赛。'),
+        ...(fullBracket ? roundBlocks.map(block => h('div.schedule-round',
+          h('div.schedule-round-title', h('h4', block.label), h('span.small.muted', `${block.rows.length} 场`)),
+          ...block.rows.map(previewRow))) : graph.matches.map(previewRow)),
         ...graph.groups?.map(p => h('p', `${p.name}：${p.members.length} 所学校`)) || [],
         graph.byes.length ? h('div.warn-box', h('strong', '请明确核对轮空安排'),
           ...graph.byes.map(b => h('p', `第${b.round_no}轮：${sourceLabel(b.source, pools)}轮空`)), h('label', byeCheck, '我已核对以上轮空位置')) : null);

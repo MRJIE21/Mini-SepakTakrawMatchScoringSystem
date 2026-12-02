@@ -39,9 +39,9 @@ export function createRulesEditor(eventRules, hooks) {
   const maximum = track(selectInput([['1', '一局一胜'], ['3', '三局两胜'], ['5', '五局三胜'], ['custom', '自定义局制']], '3', { 'aria-label': '比赛局制' }));
   const custom = track(numberInput(7, { min: 1, max: 9, step: 2, 'aria-label': '自定义最多局数' }));
   const customWrap = field('最多局数（奇数 1—9）', custom);
-  const ordinary = setEditor('普通局');
+  const ordinary = createSetEditor('普通局', { track, resetInput, idPrefix: `team-rules-${eventId}-regular`, onChange: () => draw() });
   const inherit = track(h('input', { type: 'checkbox', checked: true, 'aria-label': '决胜局沿用普通局' }));
-  const deciding = setEditor('决胜局', false);
+  const deciding = createSetEditor('决胜局', { track, resetInput, idPrefix: `team-rules-${eventId}-deciding`, onChange: () => draw(), showHeading: false });
   const preview = h('p.team-rules-preview', { role: 'status' });
   const message = h('p.small.muted');
   const error = h('div.warn-box.hidden', { role: 'alert' });
@@ -145,59 +145,6 @@ export function createRulesEditor(eventRules, hooks) {
       finally { if (!feedback.blocked && isCurrent()) disabled.forEach(control => { control.disabled = false; }); }
     });
   }
-  function setEditor(label, showHeading = true) {
-    const preset = track(selectInput([['custom', '自定义'], ...RULE_PRESETS.map(([name], i) => [String(i), name])], '0', { 'aria-label': `${label}常用规则` }));
-    const mode = track(selectInput([['direct', '直接获胜'], ['two', '领先两分获胜'], ['fixed_deuce', '平分后固定加赛']], 'direct', { 'aria-label': `${label}获胜方式` }));
-    const target = track(numberInput(15, { min: 2, max: 99, step: 1, 'aria-label': `${label}目标分` }));
-    const capEnabled = track(h('input', { type: 'checkbox', checked: true, 'aria-label': `${label}启用封顶` }));
-    const cap = track(numberInput(15, { min: 2, max: 999, step: 1, 'aria-label': `${label}封顶分` }));
-    const extension = track(numberInput(17, { min: 3, max: 999, step: 1, 'aria-label': `${label}固定加赛分` }));
-    cap.id = `team-rules-${eventId}-${showHeading ? 'regular' : 'deciding'}-cap`;
-    const capField = h('fieldset.team-rules-cap-value', cap);
-    const capWrap = h('div.field.team-rules-cap',
-      h('div.team-rules-cap-head', h('label', { for: cap.id }, '封顶分'),
-        h('label.team-rules-cap-toggle', capEnabled, '启用封顶')), capField);
-    const extensionWrap = field('固定加赛分', extension);
-    const quickButtons = [
-      [0, '15 分直接获胜'], [2, '15 分 · 14 平后到 17'], ['custom', '自定义参数'],
-    ].map(([key, text]) => {
-      const button = h('button.btn.team-rules-preset', { type: 'button', onclick: () => {
-        if (key === 'custom') { preset.value = 'custom'; preset.focus(); }
-        else { setValues(RULE_PRESETS[key][1]); }
-        root.dispatchEvent(new Event('input', { bubbles: true }));
-      } }, text);
-      controls.push(button);
-      return { key, button };
-    });
-    const details = h('div.team-rules-details',
-      h('div.team-rules-grid', field('常用规则', preset), field('获胜方式', mode), field('目标分', target), capWrap, extensionWrap));
-    const section = h(showHeading ? 'section.team-rules-section' : 'fieldset.team-rules-deciding',
-      showHeading ? h('div.team-rules-section-head', h('h4', label)) : null,
-      h('div.team-rules-presets', ...quickButtons.map(item => item.button)), details);
-    function value() {
-      return normalizeSet(mode.value === 'fixed_deuce' ? { mode: 'fixed_deuce', target_points: Number(target.value), deuce_points: Number(extension.value) }
-        : { mode: 'target', target_points: Number(target.value), win_by: mode.value === 'two' ? 2 : 1, point_cap: capEnabled.checked ? Number(cap.value) : null });
-    }
-    function setValues(rule, reset = false) {
-      const assign = (control, v) => { if (reset) resetInput(control, v); else if (control.type === 'checkbox') control.checked = v; else control.value = v; };
-      assign(mode, rule.mode === 'fixed_deuce' ? 'fixed_deuce' : rule.win_by === 2 ? 'two' : 'direct');
-      assign(target, rule.target_points); assign(capEnabled, rule.mode === 'target' && rule.point_cap !== null);
-      assign(cap, rule.point_cap ?? rule.target_points); assign(extension, rule.deuce_points ?? Math.min(999, rule.target_points + 2));
-      const match = RULE_PRESETS.findIndex(([, candidate]) => JSON.stringify(candidate) === JSON.stringify(rule));
-      assign(preset, match < 0 ? 'custom' : String(match));
-    }
-    preset.addEventListener('change', () => { if (preset.value !== 'custom') setValues(RULE_PRESETS[Number(preset.value)][1]); draw(); });
-    for (const control of [mode, target, capEnabled, cap, extension]) control.addEventListener('input', () => { preset.value = 'custom'; draw(); });
-    return { root: section, details, value, fill: rule => { setValues(rule, true); }, draw: () => {
-      capWrap.classList.toggle('hidden', mode.value === 'fixed_deuce');
-      capField.disabled = !capEnabled.checked;
-      extensionWrap.classList.toggle('hidden', mode.value !== 'fixed_deuce');
-      for (const { key, button } of quickButtons) {
-        const selected = key === 'custom' ? !['0', '2'].includes(preset.value) : String(key) === preset.value;
-        button.setAttribute('aria-pressed', String(selected));
-      }
-    } };
-  }
   root.addEventListener('input', draw);
   for (const control of [maximum, custom, inherit]) control.addEventListener('input', () => {
     draw();
@@ -208,5 +155,59 @@ export function createRulesEditor(eventRules, hooks) {
     summary.textContent = rulesSummary(baseline.rules);
     if (!hasEdits(editor) && !feedback.blocked) fill(baseline.rules);
     else draw();
+  } };
+}
+
+/* Shared single-set rule editor, reused by event rules and stage rules. */
+export function createSetEditor(label, { track, resetInput, idPrefix, onChange, showHeading = true,
+  quickPresets = [[0, '15 分直接获胜'], [4, '11 分直接获胜'], [2, '15 分 · 14 平后到 17'], ['custom', '自定义参数']] }) {
+  const preset = track(selectInput([['custom', '自定义'], ...RULE_PRESETS.map(([name], i) => [String(i), name])], '0', { 'aria-label': `${label}常用规则` }));
+  const mode = track(selectInput([['direct', '直接获胜'], ['two', '领先两分获胜'], ['fixed_deuce', '平分后固定加赛']], 'direct', { 'aria-label': `${label}获胜方式` }));
+  const target = track(numberInput(15, { min: 2, max: 99, step: 1, 'aria-label': `${label}目标分` }));
+  const capEnabled = track(h('input', { type: 'checkbox', checked: true, 'aria-label': `${label}启用封顶` }));
+  const cap = track(numberInput(15, { min: 2, max: 999, step: 1, 'aria-label': `${label}封顶分` }));
+  const extension = track(numberInput(17, { min: 3, max: 999, step: 1, 'aria-label': `${label}固定加赛分` }));
+  cap.id = `${idPrefix}-cap`;
+  const capField = h('fieldset.team-rules-cap-value', cap);
+  const capWrap = h('div.field.team-rules-cap',
+    h('div.team-rules-cap-head', h('label', { for: cap.id }, '封顶分'),
+      h('label.team-rules-cap-toggle', capEnabled, '启用封顶')), capField);
+  const extensionWrap = field('固定加赛分', extension);
+  const numericKeys = quickPresets.filter(([key]) => key !== 'custom').map(([key]) => String(key));
+  const quickButtons = quickPresets.map(([key, text]) => {
+    const button = track(h('button.btn.team-rules-preset', { type: 'button', onclick: () => {
+      if (key === 'custom') { preset.value = 'custom'; preset.focus(); }
+      else { setValues(RULE_PRESETS[key][1]); }
+      onChange();
+    } }, text));
+    return { key, button };
+  });
+  const details = h('div.team-rules-details',
+    h('div.team-rules-grid', field('常用规则', preset), field('获胜方式', mode), field('目标分', target), capWrap, extensionWrap));
+  const section = h(showHeading ? 'section.team-rules-section' : 'fieldset.team-rules-deciding',
+    showHeading ? h('div.team-rules-section-head', h('h4', label)) : null,
+    h('div.team-rules-presets', ...quickButtons.map(item => item.button)), details);
+  function value() {
+    return normalizeSet(mode.value === 'fixed_deuce' ? { mode: 'fixed_deuce', target_points: Number(target.value), deuce_points: Number(extension.value) }
+      : { mode: 'target', target_points: Number(target.value), win_by: mode.value === 'two' ? 2 : 1, point_cap: capEnabled.checked ? Number(cap.value) : null });
+  }
+  function setValues(rule, reset = false) {
+    const assign = (control, v) => { if (reset) resetInput(control, v); else if (control.type === 'checkbox') control.checked = v; else control.value = v; };
+    assign(mode, rule.mode === 'fixed_deuce' ? 'fixed_deuce' : rule.win_by === 2 ? 'two' : 'direct');
+    assign(target, rule.target_points); assign(capEnabled, rule.mode === 'target' && rule.point_cap !== null);
+    assign(cap, rule.point_cap ?? rule.target_points); assign(extension, rule.deuce_points ?? Math.min(999, rule.target_points + 2));
+    const match = RULE_PRESETS.findIndex(([, candidate]) => JSON.stringify(candidate) === JSON.stringify(rule));
+    assign(preset, match < 0 ? 'custom' : String(match));
+  }
+  preset.addEventListener('change', () => { if (preset.value !== 'custom') setValues(RULE_PRESETS[Number(preset.value)][1]); onChange(); });
+  for (const control of [mode, target, capEnabled, cap, extension]) control.addEventListener('input', () => { preset.value = 'custom'; onChange(); });
+  return { root: section, details, value, fill: rule => { setValues(rule, true); }, draw: () => {
+    capWrap.classList.toggle('hidden', mode.value === 'fixed_deuce');
+    capField.disabled = !capEnabled.checked;
+    extensionWrap.classList.toggle('hidden', mode.value !== 'fixed_deuce');
+    for (const { key, button } of quickButtons) {
+      const selected = key === 'custom' ? !numericKeys.includes(preset.value) : String(key) === preset.value;
+      button.setAttribute('aria-pressed', String(selected));
+    }
   } };
 }

@@ -53,9 +53,12 @@ def list_page(ctx, queue=False):
         args.append(ctx.arg('date'))
     if queue:
         where.append("m.status IN ('ready','finished') AND m.reset_state IN ('none','active')")
-    if (ctx.user or {}).get('role') == 'viewer':
-        where.append("""(m.status IN ('pending','ready','finished') AND json_extract(st.params_json,'$.schedule_meta.state')='confirmed' OR
-             m.status IN ('ready','finished') AND json_extract(st.params_json,'$.schedule_meta') IS NULL AND pl.status IN ('locked','running','archived'))""")
+    if (ctx.user or {}).get('role') in ('viewer', 'display_operator'):
+        # 与直接详情一致：有效阶段中的 pending/ready/finished/void 及重置历史均可见；
+        # 只有 managed 草稿和非有效旧方案被隐藏，避免列表与详情互相矛盾。
+        where.append("""(json_extract(st.params_json,'$.schedule_meta.state')='confirmed' OR
+             (json_extract(st.params_json,'$.schedule_meta') IS NULL AND
+              (pl.status IN ('locked','running','archived') OR st.kind='custom')))""")
     joins = '''FROM matches m JOIN categories c ON c.id=m.category_id
         JOIN groups g ON g.id=c.group_id JOIN plans pl ON pl.id=m.plan_id
         LEFT JOIN venues v ON v.id=m.venue_id LEFT JOIN stages st ON st.id=m.stage_id'''

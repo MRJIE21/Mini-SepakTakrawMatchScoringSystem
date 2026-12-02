@@ -1367,6 +1367,12 @@ table.tbl th[data-sticky]::after { content: ""; position: absolute; top: 0; bott
 .schedule-filters .field { margin:0; min-width:150px; }
 .schedule-stage-state { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:20px; }
 .schedule-stage-state > .row { margin-left:auto; }
+/* 阶段规则：整阶段覆盖或决赛场次单独分制（如毽球决赛阶段 11 分） */
+.schedule-stage-rules { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:-8px 0 20px; }
+.stage-rules-editor .team-rules-section:first-of-type { border-top:0; padding-top:8px; }
+.stage-rules-block { border:0; padding:0; margin:0; min-width:0; }
+.stage-rules-editor input:disabled:not([type=checkbox]), .stage-rules-editor select:disabled { background:var(--bg); color:var(--muted); cursor:not-allowed; opacity:1; }
+.stage-rules-editor .schedule-pool-options { margin:10px 0; }
 .schedule-rounds { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); align-items:start; gap:20px; }
 .schedule-round-list { display:grid; gap:24px; }
 .schedule-round-list .schedule-round { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }

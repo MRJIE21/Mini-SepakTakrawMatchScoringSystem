@@ -1,0 +1,29 @@
+{
+  "evidence_type": "DSH 浏览器与网络工具观察转录",
+  "bug_id": "BUG-04",
+  "tab_id": "tab3",
+  "event_id": 2,
+  "pool_id": 2,
+  "steps": [
+    "在 B 组仍有 #2/#3/#4 三场未完成时点击确认小组名次",
+    "在普通确认对话框中点击确认名次",
+    "页面仅显示一次错误提示：该小组还有未完成的场次，请先完成全部场次后再确认名次",
+    "未出现强制确认按钮或原因输入框，无需第二次请求"
+  ],
+  "network_requests": [
+    {
+      "request_id": "1794841999472-z3gyz24s3kj:66",
+      "method": "POST",
+      "url": "http://127.0.0.1:18083/api/pools/2/confirm",
+      "started_at_epoch_ms": 1794842041099,
+      "status": 409,
+      "duration_ms": 12
+    }
+  ],
+  "confirm_request_count": 1,
+  "force_confirm_dialog_present": false,
+  "console_error_count": 0,
+  "cache_shell": "stss-shell-v149",
+  "cache_verified": true,
+  "job_id": "pwsh-4bf5db950bf74a16"
+}

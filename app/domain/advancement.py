@@ -3,10 +3,12 @@
 规则：
   - “轮空”与“对手待定”严格区分：待定表示等待前序结果，轮空表示确定没有对手。
   - 小组第 N 名只在小组名次被确认（并写入快照）后才解析。
-  - 已经有结果的场次不会被自动改写参赛双方；发现不一致时只报告受影响场次。
+  - 前序改判导致已完成场次的对阵依据失效时，完整保存旧结果历史，
+    再作废旧结果并按当前签位重新开放；不会把旧比分冒充为新对阵成绩。
 """
 from __future__ import annotations
 
+import json
 import re
 
 from . import ranking
@@ -127,8 +129,38 @@ def resolve_spec(conn, spec: SlotSpec) -> tuple[int | None, bool, str]:
 
 
 # ------------------------------------------------------------------ 方案刷新
-def refresh_plan(conn, plan_id: int) -> dict:
-    """重算方案内所有签位的解析结果与场次状态。返回受影响场次清单。"""
+def _archive_finished_result(conn, row, reason, source_match_id, invalidated_by):
+    """在一个外层事务内保存当前结果并移除其当前有效状态。"""
+    sets = [dict(r) for r in conn.execute(
+        "SELECT * FROM match_sets WHERE match_id=? ORDER BY set_no", (row["id"],)).fetchall()]
+    events = [dict(r) for r in conn.execute(
+        "SELECT * FROM score_events WHERE match_id=? ORDER BY seq", (row["id"],)).fetchall()]
+    submissions = [dict(r) for r in conn.execute(
+        "SELECT * FROM submissions WHERE match_id=? ORDER BY id", (row["id"],)).fetchall()]
+    claim = conn.execute("SELECT v FROM settings WHERE k=?",
+                         (f"recording:match:{row['id']}",)).fetchone()
+    cursor = conn.execute("""INSERT INTO match_result_history(
+        match_id,result_version,result_status,home_participation,away_participation,
+        plan_version,rules_hash,rules_snapshot_json,sets_json,events_json,submissions_json,claim_json,
+        note,reason,source_match_id,invalidated_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (row["id"], row["result_version"], row["result_status"], row["home_actual"], row["away_actual"],
+         row["plan_version"], row["rules_hash"], row["rules_snapshot_json"],
+         json.dumps(sets, ensure_ascii=False, default=str),
+         json.dumps(events, ensure_ascii=False, default=str),
+         json.dumps(submissions, ensure_ascii=False, default=str), claim["v"] if claim else None,
+         row["note"] or "", reason, source_match_id, invalidated_by))
+    history_id = int(cursor.lastrowid)
+    # 提交记录和回执本身不可变，继续保留；当前过程与展示快照必须退出有效口径。
+    conn.execute("DELETE FROM match_sets WHERE match_id=?", (row["id"],))
+    conn.execute("DELETE FROM score_events WHERE match_id=?", (row["id"],))
+    conn.execute("DELETE FROM settings WHERE k=?", (f"recording:match:{row['id']}",))
+    conn.execute("DELETE FROM display_live WHERE match_id=?", (row["id"],))
+    return history_id
+
+
+def refresh_plan(conn, plan_id: int, *, invalidation_reason="", invalidated_by=None,
+                 source_match_id=None) -> dict:
+    """重算签位；失效的已完成场次先保存历史，再开放重新记录。"""
     matches = conn.execute(
         "SELECT * FROM matches WHERE plan_id = ? ORDER BY seq, id", (plan_id,)).fetchall()
     affected: list[dict] = []
@@ -140,16 +172,22 @@ def refresh_plan(conn, plan_id: int) -> dict:
         updates: dict = {}
         if is_dependency_note(row["note"]):
             updates["note"] = ""
+        invalidation = None
         if row["status"] == "finished":
             recorded = (row["home_actual"], row["away_actual"])
             resolved = (None if home_bye else home_pid, None if away_bye else away_pid)
             if resolved != recorded or home_bye or away_bye:
-                affected.append({
-                    "match_id": row["id"],
-                    "reason": "前序成绩变化导致对阵双方与已记录结果不一致，需人工处理",
-                    "recorded": recorded,
-                    "resolved": resolved,
-                })
+                reason = (invalidation_reason or
+                          "前序成绩变化导致原对阵失效，旧结果作废并重新核对")
+                history_id = _archive_finished_result(
+                    conn, row, reason, source_match_id, invalidated_by)
+                invalidation = {"match_id": row["id"], "history_id": history_id,
+                                "recorded": recorded, "resolved": resolved,
+                                "result_version": row["result_version"] + 1}
+                updates.update(result_version=row["result_version"] + 1, result_status=None,
+                               note="前序改判导致原对阵失效，旧结果已作废并保留历史，请重新核对记录")
+        if row["status"] == "finished" and not invalidation:
+            pass  # 对阵依据仍一致的已完成成绩保持原样。
         else:
             if home_bye and away_bye:
                 updates["status"] = "void"
@@ -165,6 +203,10 @@ def refresh_plan(conn, plan_id: int) -> dict:
                 updates["status"] = "pending"
                 updates["home_actual"] = None
                 updates["away_actual"] = None
+        if invalidation:
+            affected.append({**invalidation, "invalidated": True,
+                             "new_status": updates["status"],
+                             "reason": "旧结果已作废并保留历史；请重新领取并核对对阵后记录"})
         if updates:
             sets = ", ".join(f"{k} = ?" for k in updates)
             conn.execute(f"UPDATE matches SET {sets} WHERE id = ?",

@@ -1,0 +1,85 @@
+{
+  "evidence_type": "DSH 工具观察转录（非原始网络包或完整进程日志）",
+  "recorded_by": "lead",
+  "test_date": "2026-11-16 Asia/Shanghai",
+  "browser_force_confirm": {
+    "tab_id": "tab2",
+    "event_id": 2,
+    "pool_id": 2,
+    "capture_started": true,
+    "requests": [
+      {
+        "request_id": "1794838981074-a7zdxjqy6ks:69",
+        "method": "POST",
+        "url": "http://127.0.0.1:18083/api/pools/2/confirm",
+        "started_at_epoch_ms": 1794839026098,
+        "status": 409,
+        "duration_ms": 12,
+        "operation": "普通确认小组名次"
+      },
+      {
+        "request_id": "1794838981074-a7zdxjqy6ks:70",
+        "method": "POST",
+        "url": "http://127.0.0.1:18083/api/pools/2/confirm",
+        "started_at_epoch_ms": 1794839059100,
+        "status": 409,
+        "duration_ms": 13,
+        "operation": "填写原因后强制确认名次（force:true）"
+      }
+    ],
+    "ui_observations": [
+      "第一次 409 后出现“强制确认名次”对话框，列出 #2/#3/#4 未完成场次",
+      "第二次 409 后同类对话框再次出现且原因输入为空",
+      "用户取消后回到小组排名页，未生成确认名次"
+    ],
+    "console_errors_at_final_check": 0
+  },
+  "process_restart": {
+    "initial_job_id": "pwsh-31a3341deb1040df",
+    "initial_pid": 39568,
+    "initial_port": 18083,
+    "kill_request_reason": "执行验收测试中的隔离服务重启恢复场景",
+    "initial_job_status_after_kill": "killed",
+    "restart_job_id": "pwsh-6add435858984d7f",
+    "restarted_pid": 40012,
+    "restarted_at_utc": "2026-11-16T14:27:35Z",
+    "restarted_port": 18083,
+    "restart_log_observation": "已获取实例锁（pid=40012, port=18083）",
+    "verification_job_id": "pwsh-4255d36a56054434",
+    "verification_exit_code": 0,
+    "note": "restart_verify.py 在重启后的新进程上执行；进程变化来自 pwsh 作业观察，不来自脚本自报的 restart_completed 字段"
+  },
+  "browser_after_restart": {
+    "reload_observed_at_utc": "2026-11-16T14:28:20.145Z",
+    "loaded_observed_at_utc": "2026-11-16T14:28:32.245Z",
+    "session_user": "赛事管理员",
+    "event_id": 2,
+    "page_showed_existing_results": true,
+    "console_error_count": 0,
+    "note": "浏览器文本与 Console 工具观察，未附整页图像"
+  },
+  "browser_create_event": {
+    "wizard_started_at_utc": "2026-11-16T14:07:41.122Z",
+    "wizard_completed_at_utc": "2026-11-16T14:09:15.192Z",
+    "approximate_wall_seconds": 94,
+    "request_id": "1794838031573-dlwqyt9o3wb:59",
+    "method": "POST",
+    "url": "http://127.0.0.1:18083/api/events/full",
+    "status": 200,
+    "duration_ms": 157
+  },
+  "regression_outputs": {
+    "client_rules": {"job_id": "pwsh-ab46e7a1a84c46e2", "passed": 10, "failed": 0},
+    "stage_rules_unit": {"job_id": "pwsh-ab46e7a1a84c46e2", "passed": 21, "failed": 0},
+    "team_multiplier_unit": {"job_id": "pwsh-ab46e7a1a84c46e2", "passed": 9, "failed": 0},
+    "stage_rules_http_e2e": {"job_id": "pwsh-9bc49258c79b4e3f", "request_checks_passed": 26, "event_id": 14},
+    "multiplier_http_e2e": {"job_id": "pwsh-9bc49258c79b4e3f", "request_checks_passed": 26, "event_id": 15}
+  },
+  "backup_verify": {
+    "job_id": "pwsh-2d301b6177824f3e",
+    "database_files": 16,
+    "verify_exit_code": 0,
+    "integrity": "ok",
+    "foreign_key_errors": 0
+  }
+}

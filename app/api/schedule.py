@@ -7,9 +7,9 @@ from __future__ import annotations
 
 import json
 
-from .. import db, idempotency, security
+from .. import db, idempotency, security, team_rules_store
 from ..domain import advancement
-from ..domain.schedule_stages import compile_stage, group_entries, integer
+from ..domain.schedule_stages import CLASSIFICATIONS, PAIRINGS, compile_stage, group_entries, integer
 from ..domain.slots import SlotSpec
 from ..errors import bad_request, conflict
 from ..http_server import route
@@ -26,7 +26,11 @@ def meta(stage):
 
 
 def save_meta(conn, stage_id, data):
-    db.update(conn, 'stages', stage_id, {'params_json': json.dumps({'schedule_meta': data}, ensure_ascii=False)})
+    # params_json 还存放阶段规则（team_rules）等并列配置，结构编辑不得覆盖它们。
+    row = db.q1(conn, 'SELECT params_json FROM stages WHERE id=?', (stage_id,))
+    params = json.loads(row['params_json'] or '{}') if row else {}
+    params['schedule_meta'] = data
+    db.update(conn, 'stages', stage_id, {'params_json': json.dumps(params, ensure_ascii=False)})
 
 
 def _stage(ctx):
@@ -119,15 +123,28 @@ def _definition(conn, category_id, raw, stage_id=None):
                     if not part or part['category_id'] != category_id or part['status'] != 'active':
                         raise conflict('来源小组成员已退出或变化，请先核对报名和分组', code='source_roster_changed')
             rank = integer(raw.get('source_rank'), '来源名次', 1, 4) if purpose == 'placement' else None
-            entries, slots, pairs = group_entries(pools, [rank] if rank else [1, 2])
+            pairing, classification = 'same_rank', 'top4'
+            if purpose == 'knockout':
+                pairing, classification = raw.get('pairing', 'same_rank'), raw.get('classification', 'top4')
+                if pairing not in PAIRINGS:
+                    raise bad_request('首轮配对方式须为同名次相邻或交叉')
+                if classification not in CLASSIFICATIONS:
+                    raise bad_request('淘汰赛名次范围须为1—4名或1—8名')
+                if classification == 'full' and len(pools) != 4:
+                    raise bad_request('决出 1—8 名需要 4 个小组、每组 2 支晋级队')
+            entries, slots, pairs = group_entries(pools, [rank] if rank else [1, 2], pairing)
             definition.update(pool_ids=[p['id'] for p in pools], entries=entries,
                               bracket_slots=slots, required_pairs=pairs)
+            if purpose == 'knockout':
+                definition.update(pairing=pairing, classification=classification)
             if rank:
                 definition.update(source_rank=rank, rank_from=raw.get('rank_from'), rank_to=raw.get('rank_to'))
         graph = compile_stage(definition)
     except ValueError as exc:
         raise bad_request(str(exc)) from exc
     definition['name'] = graph['name']
+    if purpose == 'knockout':
+        definition.update(rank_from=graph['rank_from'], rank_to=graph['rank_to'])
     if purpose in ('knockout', 'placement'):
         enrolled = db.q1(conn, """SELECT COUNT(*) AS n FROM participations
             WHERE category_id=? AND status='active' AND deleted_at IS NULL""",
@@ -144,7 +161,8 @@ def _definition(conn, category_id, raw, stage_id=None):
             cfg = data['definition']
             if cfg['purpose'] not in ('knockout', 'placement'):
                 continue
-            low, high = (1, 4) if cfg['purpose'] == 'knockout' else (cfg['rank_from'], cfg['rank_to'])
+            low, high = ((cfg.get('rank_from', 1), cfg.get('rank_to', 4)) if cfg['purpose'] == 'knockout'
+                         else (cfg['rank_from'], cfg['rank_to']))
             if wanted.intersection(range(low, high + 1)):
                 raise conflict(f"名次范围与“{other['name']}”重叠，请调整", code='rank_overlap')
             if wanted_sources.intersection(idempotency.content_hash(e) for e in cfg['entries']):
@@ -334,3 +352,27 @@ def delete_stage(ctx):
         security.audit(ctx.conn, ctx.user, 'delete_schedule_stage', 'stage', stage['id'])
         return {'message': '阶段草稿已删除'}
     return mutation(ctx, category_id, remove)
+
+
+# ------------------------------------------------------------------ 阶段规则
+@route('GET', r'/api/schedule-stages/(?P<stage_id>\d+)/team-rules')
+def get_stage_team_rules(ctx):
+    with db.read_tx(ctx.conn):
+        return team_rules_store.stage_impact(ctx.conn, int(ctx.params['stage_id']))
+
+
+@route('PUT', r'/api/schedule-stages/(?P<stage_id>\d+)/team-rules', roles=ORG)
+def save_stage_team_rules(ctx):
+    stage = get_or_404(ctx.conn, 'stages', int(ctx.params['stage_id']), '赛程阶段')
+    plan = get_or_404(ctx.conn, 'plans', stage['plan_id'], '赛程')
+    def save():
+        before, changed = team_rules_store.save_stage(ctx.conn, stage['id'], ctx.body or {})
+        fresh = team_rules_store.stage_impact(ctx.conn, stage['id'])
+        if not changed:
+            return {'message': '阶段规则未变化', **fresh}
+        security.audit(ctx.conn, ctx.user, 'update_stage_team_rules', 'stage', stage['id'],
+                       {'before': {'revision': before['revision'], 'override': before['override'], 'finals': before['finals']},
+                        'after': {'revision': fresh['revision'], 'override': fresh['override'], 'finals': fresh['finals']},
+                        'future_matches': before['future_matches'], 'frozen_matches': before['frozen_matches']})
+        return {'message': '阶段比赛规则已保存，已开始场次保持原规则', **fresh}
+    return mutation(ctx, plan['category_id'], save)

@@ -58,6 +58,32 @@ def receipt(uid, kind, subject_id, body, applied_version, submission_id=None):
     return result
 
 
+def _match_receipt_status(conn, subject_id, applied_version, recorded_status,
+                          home_participation=None, away_participation=None):
+    """历史 confirmed 不代表当前有效；后续改判会使旧回执失效。"""
+    if recorded_status != "confirmed":
+        return recorded_status
+    match = db.q1(conn, """SELECT status,result_version,result_status,home_actual,away_actual
+        FROM matches WHERE id=?""", (subject_id,))
+    if not match:
+        return "superseded"
+    current = (match["result_version"] == applied_version and match["status"] == "finished"
+               and match["result_status"] in ("normal", "home_forfeit", "away_forfeit"))
+    if home_participation is not None or away_participation is not None:
+        current = current and (match["home_actual"] == home_participation
+                               and match["away_actual"] == away_participation)
+    return "confirmed" if current else "superseded"
+
+
+def refresh_receipt(conn, saved):
+    """给 request_log 中的历史回执附加当前有效性。"""
+    result = dict(saved)
+    if result.get("kind") == "match":
+        result["status"] = _match_receipt_status(
+            conn, int(result["subject_id"]), int(result["applied_version"]), result.get("status", "confirmed"))
+    return result
+
+
 def submission_receipt(conn, row):
     if row["kind"] == "match":
         subject_id = row["match_id"]
@@ -65,9 +91,14 @@ def submission_receipt(conn, row):
         item = db.q1(conn, "SELECT participation_id FROM individual_results WHERE id=?",
                      (row["individual_result_id"],))
         subject_id = item["participation_id"] if item else None
+    status = row["status"]
+    if row["kind"] == "match":
+        status = _match_receipt_status(
+            conn, subject_id, row["base_version"] + 1, status,
+            row["home_participation"], row["away_participation"])
     return {"uid": row["uid"], "kind": row["kind"], "subject_id": subject_id,
             "payload_hash": row["payload_hash"], "applied_version": row["base_version"] + 1,
-            "submission_id": row["id"], "status": row["status"]}
+            "submission_id": row["id"], "status": status}
 
 
 def can_read_receipt(ctx, user_id):

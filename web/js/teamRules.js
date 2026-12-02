@@ -63,4 +63,6 @@ export const RULE_PRESETS = [
   ['15分领先两分，17封顶', { mode: 'target', target_points: 15, win_by: 2, point_cap: 17 }],
   ['15分，14平后打到17（规则参考）', { mode: 'fixed_deuce', target_points: 15, deuce_points: 17 }],
   ['21分领先两分，25封顶', { mode: 'target', target_points: 21, win_by: 2, point_cap: 25 }],
+  ['11直接', { mode: 'target', target_points: 11, win_by: 1, point_cap: 11 }],
+  ['11分领先两分，13封顶', { mode: 'target', target_points: 11, win_by: 2, point_cap: 13 }],
 ];

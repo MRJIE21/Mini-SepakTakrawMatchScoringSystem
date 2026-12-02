@@ -14,6 +14,8 @@ import { syncDisplaySnapshot, stopDisplaySync } from '../displaySync.js';
 import { DEFAULT_RULES, normalizeRules, rulesSummary, sameRules, setsToWin } from '../teamRules.js';
 
 const canScore = () => ['admin', 'organizer', 'recorder'].includes(state.user.role);
+const rulesScopeNote = match => match.rules_scope === 'stage_finals' ? '（决赛场次规则）'
+  : match.rules_scope === 'stage' ? '（本阶段规则）' : '';
 const DRAFT_STATUS = {
   waiting: ['等待手动开局', 'warn'],
   recording: ['记录中', 'info'],
@@ -205,7 +207,7 @@ async function renderConsole(matchId, container, params) {
       ['记录编号', match.public_code || matchId], ['来源', `${match.group_name} / ${categoryLabel(match)} / ${match.round_label} 第${match.seq}场`],
       ['时间', match.scheduled_at ? fmtDateTime(match.scheduled_at) : '未安排'],
       ['场地', match.venue_name || '未安排'], ['对阵', `${match.home.label} vs ${match.away.label}`],
-      ['比赛规则', rulesSummary(match.rules || DEFAULT_RULES)],
+      ['比赛规则', rulesSummary(match.rules || DEFAULT_RULES) + rulesScopeNote(match)],
     ], async () => { clear(container); container.append(await renderConsole(matchId, container, params)); });
     if (gate) return gate;
     pkg.match = match;
@@ -642,7 +644,7 @@ function renderFinishedView(match, offline, params) {
       h('div.row.tight', h('button.btn', { onclick: () => returnToQueue(match, params) }, '返回列表'),
         h('span.badge.badge-ok', `结果版本 ${match.base_version}`))),
     offline ? h('div.warn-box.mb', '当前离线，展示的是本机缓存的场次信息。') : null,
-    h('p.small.muted', rulesSummary(match.rules || DEFAULT_RULES)),
+    h('p.small.muted', rulesSummary(match.rules || DEFAULT_RULES) + rulesScopeNote(match)),
     h('div.row.small.muted',
       h('span', `${match.home.label || '主队'} vs ${match.away.label || '客队'}`),
       h('span', `结果：${match.result_status_name || match.result_status}`),

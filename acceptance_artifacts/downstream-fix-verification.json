@@ -1,0 +1,36 @@
+{
+  "custom_visibility": {
+    "viewer_plan_visible": true,
+    "display_plan_visible": true,
+    "viewer_list_count": 1,
+    "display_list_count": 1,
+    "direct_detail_status": "ready"
+  },
+  "downstream_recovery": {
+    "event_id": 25,
+    "affected": [
+      5,
+      6
+    ],
+    "invalidated_result_version": 2,
+    "new_result_version": 3,
+    "history_count": 1,
+    "old_lineup_preserved": true,
+    "new_claim_release_allowed": true,
+    "new_result_submitted": true,
+    "submission_count_old_plus_new": 2,
+    "new_champion_participation": 4,
+    "manual_champion_invalidated": true,
+    "old_receipt_superseded": true,
+    "new_receipt_confirmed": true,
+    "rules_snapshot_preserved": true,
+    "correction_replay_no_side_effect": true,
+    "integrity_check": "ok",
+    "foreign_key_errors": 0
+  },
+  "auto_placements_noop": {
+    "saved_on_repeat": 0,
+    "versions_unchanged": true,
+    "audit_unchanged": true
+  }
+}

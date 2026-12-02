@@ -1,0 +1,27 @@
+{
+  "incomplete_roster": {
+    "event_id": 2,
+    "participation_id": 5,
+    "team_members": 2,
+    "draw_confirmed": true,
+    "scheduled": true,
+    "match_id": 1,
+    "pool_id": 1,
+    "official_result_saved": true,
+    "status": "finished",
+    "finding": "两人队伍可从报名一路进入正式计分，未在正式记录前阻断"
+  },
+  "custom_match_visibility": {
+    "event_id": 3,
+    "match_id": 1,
+    "plan_status": "draft",
+    "recorder_queue_contains": true,
+    "recorder_can_score": true,
+    "viewer_schedule_plan": null,
+    "viewer_list_count": 0,
+    "viewer_direct_detail_status": "ready",
+    "display_schedule_plan": null,
+    "display_list_contains": true,
+    "finding": "同一自定义场次在记录队列、查看员赛程列表、大屏列表及直接详情之间可见性不一致"
+  }
+}

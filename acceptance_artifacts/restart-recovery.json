@@ -1,0 +1,14 @@
+{
+  "event_id": 13,
+  "restart_completed": true,
+  "finished_matches": 6,
+  "confirmed_placements": 4,
+  "original_submission_uid": "submit-82c4abb0d5874833b4",
+  "replay_duplicate": true,
+  "result_version_after_replay": 1,
+  "final_submission_records": 1,
+  "event_submission_records": 6,
+  "integrity_check": "ok",
+  "foreign_key_errors": 0,
+  "finding": "重启后成绩、名次及原提交包均保持一致；原包重试返回 duplicate，不重复记分"
+}

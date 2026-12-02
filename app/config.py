@@ -83,6 +83,7 @@ TEAM_SET_POINT_CAP = 15
 TEAM_SETS_TO_WIN = 2
 TEAM_MAX_SETS = 3
 
-# 学校团体总分：单项前八名 9、7、6、5、4、3、2、1，集体项目双倍
+# 学校团体总分：单项前八名 9、7、6、5、4、3、2、1；集体项目倍率由赛事设置
+# （events.team_points_multiplier，1—10）决定，此常量仅作缺省兼容值。
 PLACEMENT_POINTS = [9, 7, 6, 5, 4, 3, 2, 1]
 TEAM_CATEGORY_MULTIPLIER = 2

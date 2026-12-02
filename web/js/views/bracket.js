@@ -130,12 +130,15 @@ function renderTree(matches, ctx) {
   svg.setAttribute('height', String(height + HEAD_H + 12));
   const paths = [];
 
-  /* 轮次标题 */
+  /* 轮次标题：同一轮可能合并多个标签（半决赛 / 第5—8名首轮），一次列全，避免只显示第一场 */
   for (const roundNo of rounds) {
     const sample = matches.find((m) => m.round_no === roundNo);
     const x = pos.get(sample.id).x;
-    canvas.append(h('div.bk-head', { style: `left:${x}px;width:${BOX_W}px;top:2px` },
-      sample.round_label || `第${roundNo}轮`));
+    const labels = [...new Set(matches.filter((m) => m.round_no === roundNo)
+      .map((m) => m.round_label).filter(Boolean))];
+    canvas.append(h('div.bk-head', {
+      style: `left:${x}px;width:${BOX_W}px;top:2px${labels.length > 1 ? ';font-size:11px;white-space:nowrap' : ''}`,
+    }, labels.length ? labels.join(' / ') : `第${roundNo}轮`));
   }
 
   /* 连线 */

@@ -139,9 +139,12 @@ def recording_state(ctx, kind, sid):
         from .api.common import recording_blocker
         reason = recording_blocker(ctx.conn, row)
         submitted = row['status'] != 'ready'
-        # Older server-side process data must also block release.
+        # 当前周期的过程数据阻止释放；前序改判作废的历史 submission 只属于旧周期，
+        # 不得阻止新对阵在尚未开始时取消领取。
         processed = any(db.q1(ctx.conn, f'SELECT id FROM {table} WHERE match_id=? LIMIT 1', (sid,))
-                        for table in ('submissions', 'match_sets', 'score_events'))
+                        for table in ('match_sets', 'score_events')) or bool(db.q1(
+            ctx.conn, 'SELECT id FROM submissions WHERE match_id=? AND base_version>=? LIMIT 1',
+            (sid, row['result_version'])))
     else:
         row = db.q1(ctx.conn, "SELECT p.* FROM participations p JOIN categories c ON c.id=p.category_id WHERE p.id=? AND p.deleted_at IS NULL AND c.kind='individual'", (sid,))
         if not row: raise not_found('个人赛报名不存在')
@@ -242,6 +245,24 @@ def authorize(ctx, scope):
         if not pool or pool['status'] != 'confirmed': raise forbidden('该小组名次尚未确认')
 
 
+def _viewer_stage_visible(plan_status, stage_kind, params):
+    """只读赛程口径与自定义比赛可直接计分的规则保持一致。"""
+    managed = (params or {}).get('schedule_meta')
+    if managed:
+        return managed.get('state') == 'confirmed'
+    return plan_status in ('locked', 'running', 'archived') or stage_kind == 'custom'
+
+
+def _viewer_match_plan_effective(conn, row):
+    plan = db.q1(conn, 'SELECT status FROM plans WHERE id=?', (row['plan_id'],))
+    if not plan:
+        return False
+    stage = db.q1(conn, 'SELECT kind,params_json FROM stages WHERE id=? AND plan_id=?',
+                  (row['stage_id'], row['plan_id']))
+    params = json.loads(stage['params_json'] or '{}') if stage else {}
+    return _viewer_stage_visible(plan['status'], stage['kind'] if stage else None, params)
+
+
 def filter_result(ctx, result):
     if not isinstance(result, dict): return result
     role = ctx.user['role']
@@ -260,20 +281,17 @@ def filter_result(ctx, result):
         if result.get('plan'):
             plan = result['plan']
             public_stages = [s for s in plan.get('stages', []) if
-                s.get('params', {}).get('schedule_meta', {}).get('state') == 'confirmed' or
-                (not s.get('params', {}).get('schedule_meta') and plan['status'] in ('locked', 'running', 'archived'))]
+                _viewer_stage_visible(plan['status'], s.get('kind'), s.get('params', {}))]
             if public_stages:
                 plan['stages'] = public_stages
             else:
                 result['plan'] = None
         if 'available_formats' in result: result['available_formats'] = []
         if 'matches' in result and 'list_revision' not in result:
-            from .api.common import match_plan_effective
-            result['matches'] = [m for m in result['matches'] if m['status'] in ('ready', 'finished') and
-                (not m.get('plan_id') or match_plan_effective(ctx.conn, m))]
+            result['matches'] = [m for m in result['matches'] if
+                not m.get('plan_id') or _viewer_match_plan_effective(ctx.conn, m)]
         if result.get('match'):
             match = result['match']
-            from .api.common import match_plan_effective
-            if match.get('plan_id') and not match_plan_effective(ctx.conn, match):
+            if match.get('plan_id') and not _viewer_match_plan_effective(ctx.conn, match):
                 raise forbidden('赛程尚未发布')
     return result

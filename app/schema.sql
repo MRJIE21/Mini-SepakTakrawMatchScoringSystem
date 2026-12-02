@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS events (
   team_rules_json TEXT,
   team_rules_revision INTEGER NOT NULL DEFAULT 1,
   team_rules_state TEXT NOT NULL DEFAULT 'unified',
+  team_points_multiplier INTEGER NOT NULL DEFAULT 2,
   created_at TEXT NOT NULL DEFAULT (datetime('now','localtime'))
 );
 
@@ -424,6 +425,31 @@ CREATE TABLE IF NOT EXISTS submissions (
   user_id       INTEGER REFERENCES users(id),
   received_at   TEXT NOT NULL DEFAULT (datetime('now','localtime'))
 );
+
+-- 前序改判导致对阵失效时，作废场次的完整历史。当前 matches 可重新开放记录，
+-- 旧局分、过程、提交与领取信息不随新成绩覆盖，供审计和赛后核对。
+CREATE TABLE IF NOT EXISTS match_result_history (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  match_id        INTEGER NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+  result_version  INTEGER NOT NULL,
+  result_status   TEXT,
+  home_participation INTEGER,
+  away_participation INTEGER,
+  plan_version    INTEGER NOT NULL DEFAULT 0,
+  rules_hash      TEXT,
+  rules_snapshot_json TEXT,
+  sets_json       TEXT NOT NULL DEFAULT '[]',
+  events_json     TEXT NOT NULL DEFAULT '[]',
+  submissions_json TEXT NOT NULL DEFAULT '[]',
+  claim_json      TEXT,
+  note            TEXT NOT NULL DEFAULT '',
+  reason          TEXT NOT NULL DEFAULT '',
+  source_match_id INTEGER,
+  invalidated_by  INTEGER REFERENCES users(id),
+  invalidated_at  TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+  UNIQUE (match_id, result_version)
+);
+CREATE INDEX IF NOT EXISTS idx_result_history_match ON match_result_history(match_id, id);
 
 -- ---------------------------------------------------------------- 名次与积分
 CREATE TABLE IF NOT EXISTS placements (
